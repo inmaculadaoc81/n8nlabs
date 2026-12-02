@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  // «./» = la propia dirección de cada página (cada una tiene su canónica correcta, no la de la portada).
+  alternates: { canonical: "./" },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

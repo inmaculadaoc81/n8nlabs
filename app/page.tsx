@@ -912,7 +912,7 @@ export default function Home() {
             {/* Card 1 */}
             <div className="hero-card-1" style={{ background: "rgba(255,255,255,0.92)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "14px", padding: "0.75rem 1rem", width: "320px", boxShadow: "0 8px 32px rgba(0,0,0,0.09), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 3, position: "relative", animation: "card-float-a 4s ease-in-out infinite", willChange: "transform" }}>
               <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/n8n-icon.webp" width={22} height={22} style={{ objectFit: "contain" }} />
+                <img src="/icons/n8n-icon.webp" alt="n8n" width={22} height={22} style={{ objectFit: "contain" }} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -926,7 +926,7 @@ export default function Home() {
             {/* Card 2 */}
             <div className="hero-card-2" style={{ background: "rgba(255,255,255,0.88)", border: "1px solid rgba(0,0,0,0.065)", borderRadius: "14px", padding: "0.75rem 1rem", width: "300px", boxShadow: "0 6px 24px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 2, position: "relative", marginTop: "-8px", animation: "card-float-b 5s ease-in-out 0.6s infinite", willChange: "transform" }}>
               <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/ChatGPT-Logo.svg.png" width={22} height={22} style={{ objectFit: "contain" }} />
+                <img src="/icons/ChatGPT-Logo.svg.png" alt="ChatGPT" width={22} height={22} style={{ objectFit: "contain" }} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -940,7 +940,7 @@ export default function Home() {
             {/* Card 3 */}
             <div className="hero-card-3" style={{ background: "rgba(255,255,255,0.82)", border: "1px solid rgba(0,0,0,0.055)", borderRadius: "14px", padding: "0.75rem 1rem", width: "280px", boxShadow: "0 4px 16px rgba(0,0,0,0.05), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 1, position: "relative", marginTop: "-8px", animation: "card-float-c 4.5s ease-in-out 1.2s infinite", willChange: "transform" }}>
               <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/Google_Drive_icon_(2020).svg.png" width={20} height={20} style={{ objectFit: "contain" }} />
+                <img src="/icons/Google_Drive_icon_(2020).svg.png" alt="Google Drive" width={20} height={20} style={{ objectFit: "contain" }} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -1044,7 +1044,7 @@ export default function Home() {
               {/* Card 1 — Integraciones entre herramientas */}
               <div className="s2-card" style={{ flex:1, background:"white", border:"1px solid #e8eaed", borderRadius:18, padding:"0.7rem 0.7rem 0.9rem", display:"flex", flexDirection:"column", boxShadow:"0 2px 12px rgba(0,0,0,0.05)", overflow:"hidden" }}>
                 <div style={{ flex:1, marginBottom:"0.65rem", borderRadius:10, position:"relative", overflow:"hidden", minHeight:115 }}>
-                  <img src="/cards/CARD1.png" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
+                  <img src="/cards/CARD1.png" alt="Integraciones entre herramientas conectadas con n8n" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
                 </div>
                 <div style={{ padding:"0.8rem 0.7rem 0.5rem", display:"flex", flexDirection:"column", gap:"0.35rem" }}>
                   <div style={{ display:"flex", alignItems:"center", gap:"0.45rem" }}>
@@ -1058,7 +1058,7 @@ export default function Home() {
               {/* Card 2 — Flujo centralizado */}
               <div className="s2-card" style={{ flex:1, background:"white", border:"1px solid #e8eaed", borderRadius:18, padding:"0.7rem 0.7rem 0.9rem", display:"flex", flexDirection:"column", boxShadow:"0 2px 12px rgba(0,0,0,0.05)", overflow:"hidden" }}>
                 <div style={{ flex:1, marginBottom:"0.65rem", borderRadius:10, position:"relative", overflow:"hidden", minHeight:115 }}>
-                  <img src="/cards/CARD2.png" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
+                  <img src="/cards/CARD2.png" alt="Flujo de trabajo centralizado en n8n" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
                 </div>
                 <div style={{ padding:"0.5rem 0.4rem 0.3rem", display:"flex", flexDirection:"column", gap:"0.3rem" }}>
                   <div style={{ display:"flex", alignItems:"center", gap:"0.45rem" }}>
@@ -1072,7 +1072,7 @@ export default function Home() {
               {/* Card 3 — Dashboards y reportes */}
               <div className="s2-card" style={{ flex:1, background:"white", border:"1px solid #e8eaed", borderRadius:18, padding:"0.7rem 0.7rem 0.9rem", display:"flex", flexDirection:"column", boxShadow:"0 2px 12px rgba(0,0,0,0.05)", overflow:"hidden" }}>
                 <div style={{ flex:1, marginBottom:"0.65rem", borderRadius:10, position:"relative", overflow:"hidden", minHeight:115 }}>
-                  <img src="/cards/CARD3.png" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
+                  <img src="/cards/CARD3.png" alt="Dashboards y reportes automáticos" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", borderRadius:10 }} />
                 </div>
                 <div style={{ padding:"0.5rem 0.4rem 0.3rem", display:"flex", flexDirection:"column", gap:"0.3rem" }}>
                   <div style={{ display:"flex", alignItems:"center", gap:"0.45rem" }}>

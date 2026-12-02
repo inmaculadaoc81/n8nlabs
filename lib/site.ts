@@ -4,7 +4,7 @@
 export const SITE_URL = "https://automatizacionesn8n.com";
 export const SITE_NAME = "N8n Labs";
 export const SITE_TITLE = "N8n Labs | Automatizaciones con n8n";
-export const SITE_DESCRIPTION = "Diseñamos e implementamos automatizaciones con n8n para equipos B2B.";
+export const SITE_DESCRIPTION = "Diseñamos e implementamos automatizaciones con n8n para equipos B2B: conectamos tus herramientas, ahorras horas y reduces errores.";
 
 export const BUSINESS = {
   name: SITE_NAME,
