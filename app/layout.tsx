@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   // «./» = la propia dirección de cada página (cada una tiene su canónica correcta, no la de la portada).
   alternates: { canonical: "./" },
+  twitter: { card: "summary_large_image", images: ["/og-compartir.png"] },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "es_ES",
     type: "website",
+    images: [{ url: "/og-compartir.png", width: 1200, height: 630, alt: "n8n Labs: automatizaciones con n8n para equipos B2B" }],
   },
 };
 
