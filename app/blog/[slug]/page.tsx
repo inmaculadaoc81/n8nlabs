@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tituloSeo, descripcionSeo } from "@/lib/seo-meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Portada from "@/components/blog/Portada";
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const url = absoluteUrl(`/blog/${post.slug}`);
   return {
-    title: `${post.title} | ${SITE_NAME}`,
-    description: post.description,
+    title: tituloSeo(post.title, SITE_NAME),
+    description: descripcionSeo(post.description),
     alternates: { canonical: url },
     openGraph: {
       title: post.title,

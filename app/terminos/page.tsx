@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Términos y Condiciones | N8n Labs",
-  description: "Términos y condiciones de uso de los servicios de N8n Labs.",
+  description: "Términos y condiciones de uso de los servicios de N8n Labs: contratación, responsabilidades, propiedad intelectual y contacto.",
 };
 
 export default function Terminos() {

@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: TITULO,
     description: DESCRIPCION,
     alternates: { canonical: absoluteUrl("/blog") },
-    openGraph: { title: TITULO, description: DESCRIPCION, url: absoluteUrl("/blog"), siteName: SITE_NAME, locale: "es_ES", type: "website" },
+    openGraph: { title: TITULO, description: DESCRIPCION, url: absoluteUrl("/blog"), siteName: SITE_NAME, locale: "es_ES", type: "website", images: [{ url: "/og-compartir.png", width: 1200, height: 630, alt: "Blog de n8n Labs: automatizaciones con n8n" }] },
     // Un índice vacío no debe indexarse
     robots: hayArticulos ? undefined : { index: false, follow: true },
   };
