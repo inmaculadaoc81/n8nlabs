@@ -824,7 +824,7 @@ export default function Home() {
           }}>
             Automatiza tu negocio<br />
             <em style={{ fontFamily: "Times New Roman, Georgia, serif", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>
-              con Inteligencia Artificial.
+              con n8n e Inteligencia Artificial.
             </em>
           </h1>
 
