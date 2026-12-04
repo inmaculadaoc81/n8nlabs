@@ -753,7 +753,7 @@ export default function Home() {
             </g>
             <g style={{ animation:"badge-enter 0.6s cubic-bezier(0.22,1,0.36,1) 2.5s both" }}>
               <circle cx={499} cy={881} r={28} fill="none" stroke="rgba(37,99,235,0.25)" strokeWidth="1.2" style={{ transformOrigin:"499px 881px", animation:"badge-ripple 7s ease-out 2.7s infinite" }} />
-              <a href="https://wa.me/34623201011" target="_blank" rel="noopener noreferrer" style={{ cursor:"pointer" }}>
+              <a href="https://wa.me/34696660598" target="_blank" rel="noopener noreferrer" style={{ cursor:"pointer" }}>
                 <g style={{ transformOrigin:"499px 881px", animation:"badge-pulse 7s ease-in-out 2.7s infinite" }}>
                   <circle cx={499} cy={881} r={28} fill="white" stroke="rgba(0,0,0,0.07)" strokeWidth="1" style={{ filter:"drop-shadow(0 2px 8px rgba(0,0,0,0.11))" }} />
                   <image href="/icons/WhatsApp_Logo_green.svg.png" x={485} y={867} width={28} height={28} preserveAspectRatio="xMidYMid meet" />
@@ -856,7 +856,7 @@ export default function Home() {
               Agendar una cita
             </a>
             <a
-              href="https://wa.me/34623201011"
+              href="https://wa.me/34696660598"
               target="_blank" rel="noopener noreferrer"
               style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", background: "rgba(255,255,255,0.92)", color: "#0f0f0f", fontWeight: 600, fontSize: "0.88rem", padding: "0.82rem 1.5rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.6)", textDecoration: "none", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", boxShadow: "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", transition: "transform 0.15s, box-shadow 0.15s" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
@@ -867,16 +867,16 @@ export default function Home() {
                 <span style={{ position:"absolute", width:14, height:14, borderRadius:"50%", background:"rgba(34,197,94,0.25)", animation:"ping 1.5s cubic-bezier(0,0,0.2,1) infinite" }} />
                 <span style={{ width:8, height:8, borderRadius:"50%", background:"#22c55e", display:"inline-block" }} />
               </span>
-              +34 623 201 011
+              +34 696 66 05 98
             </a>
             <a
-              href="tel:+34910054012"
+              href="tel:+34623201011"
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.92)", color: "#0f0f0f", fontWeight: 600, fontSize: "0.88rem", padding: "0.82rem 1.5rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.6)", textDecoration: "none", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", boxShadow: "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", transition: "transform 0.15s, box-shadow 0.15s", whiteSpace:"nowrap" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-              +34 910 05 40 12
+              +34 623 201 011
             </a>
           </div>
           {/* Address button */}
@@ -1422,7 +1422,7 @@ export default function Home() {
 
       {/* WhatsApp FAB */}
       <a
-        href="https://wa.me/34623201011"
+        href="https://wa.me/34696660598"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
