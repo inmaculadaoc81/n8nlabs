@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback, ReactNode } from "react";
 import { getCalApi } from "@calcom/embed-react";
 import { Sparkles } from "lucide-react";
+import FormularioContacto from "@/components/FormularioContacto";
 import CalBookingSection from "@/components/CalBookingSection";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
@@ -800,10 +801,10 @@ export default function Home() {
         {/* Content */}
         <div
           className="relative z-10 flex flex-col items-center text-center hero-content"
-          style={{ padding: "0 1.5rem", marginTop: "-32px" }}
+          style={{ padding: "0 1.5rem", marginTop: "10px" }}
         >
           {/* Badge */}
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.75)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "999px", padding: "0.32rem 1rem 0.32rem 0.38rem", marginBottom: "1.8rem", boxShadow: "0 2px 12px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9) inset", animation: "hero-rise 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s both" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.75)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "999px", padding: "0.32rem 1rem 0.32rem 0.38rem", marginBottom: "1.1rem", boxShadow: "0 2px 12px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9) inset", animation: "hero-rise 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s both" }}>
             <div style={{ width: 24, height: 24, borderRadius: "50%", background: "linear-gradient(180deg, #3b82f6 0%, #2563eb 100%)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 2px 8px rgba(37,99,235,0.4)" }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2 C12 2 13.2 8.8 16 12 C13.2 15.2 12 22 12 22 C12 22 10.8 15.2 8 12 C10.8 8.8 12 2 12 2Z" fill="white"/><path d="M2 12 C2 12 8.8 10.8 12 8 C15.2 10.8 22 12 22 12 C22 12 15.2 13.2 12 16 C8.8 13.2 2 12 2 12Z" fill="white"/></svg>
             </div>
@@ -844,7 +845,7 @@ export default function Home() {
           </p>
 
           {/* CTAs */}
-          <div className="hero-ctas" style={{ display: "flex", gap: "0.65rem", marginTop: "2.2rem", flexWrap: "wrap", justifyContent: "center", animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
+          <div className="hero-ctas" style={{ display: "flex", gap: "0.65rem", marginTop: "1.6rem", flexWrap: "wrap", justifyContent: "center", animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
             <a
               href="https://cal.com/n8n-automatizaciones/30min"
               target="_blank" rel="noopener noreferrer"
@@ -879,6 +880,9 @@ export default function Home() {
               +34 623 201 011
             </a>
           </div>
+          {/* Formulario de contacto: preguntar sin tener que reservar reunión */}
+          <FormularioContacto />
+
           {/* Address button */}
           <div className="hero-address" style={{ marginTop:"1rem", display:"flex", justifyContent:"center", animation:"hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
             <a href="#ubicacion" onClick={e => { e.preventDefault(); document.getElementById("ubicacion")?.scrollIntoView({ behavior:"smooth" }); }}
