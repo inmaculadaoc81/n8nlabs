@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/site";
+import { RECURSOS } from "@/lib/recursos";
 
 // Se regenera solo cada 5 minutos para incluir los artículos nuevos de la API
 export const revalidate = 300;
@@ -13,6 +14,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/terminos"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/eliminacion-de-datos"), changeFrequency: "yearly", priority: 0.2 },
   ];
+  fijas.push(
+    { url: absoluteUrl("/recursos"), changeFrequency: "weekly", priority: 0.7 },
+    ...RECURSOS.map((r) => ({ url: absoluteUrl(`/recursos/${r.slug}`), lastModified: r.fecha, changeFrequency: "monthly" as const, priority: 0.6 })),
+  );
   // El índice del blog solo entra en el sitemap cuando hay artículos publicados
   const blog: MetadataRoute.Sitemap = posts.length
     ? [

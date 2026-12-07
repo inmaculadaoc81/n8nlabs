@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 // Los anclajes llevan "/" delante para que también funcionen desde /blog y las páginas legales
 const navLinksBase = [
@@ -12,7 +13,10 @@ const navLinksBase = [
 
 // showBlog: el enlace al blog solo aparece cuando ya hay artículos publicados
 export default function Header({ showBlog = false }: { showBlog?: boolean }) {
-  const navLinks = showBlog ? [...navLinksBase, { label: "Blog", href: "/blog" }] : navLinksBase;
+  const conRecursos = [...navLinksBase, { label: "Recursos", href: "/recursos" }];
+  const navLinks = showBlog ? [...conRecursos, { label: "Blog", href: "/blog" }] : conRecursos;
+  // En la sección de recursos el botón de arriba dice «Agendar cita».
+  const enRecursos = usePathname()?.startsWith("/recursos");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -63,7 +67,7 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
         }}
       >
         {/* Inner container */}
-        <div style={{ width: "100%", maxWidth: 1170, margin: "0 auto", display: "flex", alignItems: "center", gap: 2 }}>
+        <div style={{ width: "100%", maxWidth: enRecursos ? 1280 : 1170, margin: "0 auto", display: "flex", alignItems: "center", gap: 2 }}>
 
         {/* Logo + wordmark */}
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.55rem", flexShrink: 0 }}>
@@ -121,7 +125,7 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 10px rgba(37,99,235,0.3)"; (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}
         >
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Agendar llamada
+          {enRecursos ? "Agendar cita" : "Agendar llamada"}
         </Link>
         </div>
       </header>
@@ -184,7 +188,7 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
         </div>
 
         {/* Dropdown */}
-        <div style={{ maxHeight: menuOpen ? "260px" : "0", overflow: "hidden", transition: "max-height 0.3s cubic-bezier(0.4,0,0.2,1)" }}>
+        <div style={{ maxHeight: menuOpen ? "320px" : "0", overflow: "hidden", transition: "max-height 0.3s cubic-bezier(0.4,0,0.2,1)" }}>
           <nav style={{ padding: "6px 10px 12px", display: "flex", flexDirection: "column", gap: 2, borderTop: "1px solid rgba(0,0,0,0.06)" }}>
             {navLinks.map(({ label, href }) => (
               <Link
