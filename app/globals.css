@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@font-face{font-family:"Satoshi";src:url("/fonts/satoshi-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("/fonts/satoshi-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("/fonts/satoshi-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -361,3 +365,10 @@
 .blog-hero img, .blog-hero svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; background: #f1f1f1; }
 .blog-hero figcaption { margin-top: 0.5rem; font-size: 0.78rem; color: #8f8f8f; }
 .blog-prose p:has(> em:only-child) { margin-top: 0; font-size: 0.78rem; color: #8f8f8f; }
+
+@media (max-width: 900px) { .g2-map { margin-top: 1rem !important; } }
+@media (max-width: 600px) { .g2-map { margin-top: 3.5rem !important; width: 150%; max-width: none !important; left: 50%; transform: translateX(-50%); } }
+
+/* Fuente de toda la web: Satoshi (la misma variable que usaba Poppins) */
+html.antialiased{--font-poppins:"Satoshi",system-ui,sans-serif;--font-inter:"Satoshi",system-ui,sans-serif}
+body{font-family:"Satoshi",system-ui,sans-serif}

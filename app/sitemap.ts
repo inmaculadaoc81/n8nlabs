@@ -15,6 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/eliminacion-de-datos"), changeFrequency: "yearly", priority: 0.2 },
   ];
   fijas.push(
+    { url: absoluteUrl("/servicios"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/como-trabajamos"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/sobre-nosotros"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/recursos"), changeFrequency: "weekly", priority: 0.7 },
     ...RECURSOS.map((r) => ({ url: absoluteUrl(`/recursos/${r.slug}`), lastModified: r.fecha, changeFrequency: "monthly" as const, priority: 0.6 })),
   );

@@ -10,7 +10,7 @@ export const BUSINESS = {
   name: SITE_NAME,
   url: SITE_URL,
   email: "soporte@automatizacionesn8n.com",
-  telephone: "+34623201011",
+  telephone: "+34910054012",
   address: {
     streetAddress: "Calle Blasco de Garay 63",
     addressLocality: "Madrid",

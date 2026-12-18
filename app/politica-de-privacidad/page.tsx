@@ -18,20 +18,20 @@ export default function PoliticaPrivacidad() {
         <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", fontWeight: 700, color: "#0f0f0f", letterSpacing: "-0.03em", marginBottom: "0.5rem" }}>
           Política de Privacidad
         </h1>
-        <p style={{ fontSize: "0.82rem", color: "#888", marginBottom: "3rem" }}>Última actualización: mayo 2025</p>
+        <p style={{ fontSize: "0.82rem", color: "#888", marginBottom: "3rem" }}>Última actualización: diciembre 2026</p>
 
         {([
           {
             title: "1. Responsable del tratamiento",
-            body: "N8n Labs (en adelante «nosotros» o «la empresa») es el responsable del tratamiento de los datos personales recogidos a través del sitio web automatizacionesn8n.com. Puedes contactarnos en kelatosclaude2@gmail.com.",
+            body: "El responsable del tratamiento es Affirma Technology Group S.L., con NIF B72990443 y domicilio en Calle Blasco de Garay 63, Local 2, 28015 Madrid, que opera bajo el nombre comercial N8n Labs («nosotros» o «la empresa») a través del sitio web automatizacionesn8n.com. Puedes contactarnos en soporte@automatizacionesn8n.com o en el +34 623 201 011.",
           },
           {
             title: "2. Datos que recopilamos",
-            body: "Recopilamos únicamente los datos que nos proporcionas de forma voluntaria: nombre, dirección de correo electrónico, nombre de empresa y cualquier otra información incluida en formularios de contacto o agendado de llamadas. No recopilamos datos sensibles.",
+            body: "Tratamos los datos que nos proporcionas de forma voluntaria (nombre, correo electrónico, teléfono, empresa y cualquier otra información incluida en formularios de contacto o al agendar una reunión) y, en el caso de contactos profesionales, datos de identificación y contacto de empresas y de sus representantes obtenidos de fuentes de acceso público (webs corporativas, directorios y registros empresariales). No recopilamos datos sensibles.",
           },
           {
             title: "3. Finalidad y base legal",
-            body: "Tratamos tus datos para (a) responder a tus consultas y gestionar reuniones, (b) enviarte información sobre nuestros servicios si nos has dado tu consentimiento, y (c) cumplir obligaciones legales. La base legal es el consentimiento del interesado y, en su caso, el interés legítimo.",
+            body: "Tratamos tus datos para (a) responder a tus consultas y gestionar reuniones, (b) enviarte comunicaciones comerciales sobre nuestros servicios de automatización, y (c) cumplir obligaciones legales. La base legal es: tu consentimiento cuando nos escribes tú o solicitas información; el interés legítimo (art. 6.1.f RGPD y art. 21 LSSI-CE) para contactar con empresas y profesionales, a título profesional, para ofrecerles nuestros servicios; y el cumplimiento de obligaciones legales. Todos nuestros correos comerciales identifican a la empresa remitente e incluyen un enlace para darte de baja con un clic.",
           },
           {
             title: "4. Plazo de conservación",
@@ -39,11 +39,11 @@ export default function PoliticaPrivacidad() {
           },
           {
             title: "5. Destinatarios",
-            body: "No vendemos ni cedemos tus datos a terceros. Podemos compartirlos con proveedores de servicios estrictamente necesarios (p. ej. herramientas de agendado o envío de correo) que actúan como encargados del tratamiento bajo acuerdos de confidencialidad.",
+            body: "No vendemos ni cedemos tus datos a terceros. Podemos compartirlos con proveedores de servicios estrictamente necesarios (herramientas de agendado, envío de correo, alojamiento o telefonía) que actúan como encargados del tratamiento bajo acuerdos de confidencialidad.",
           },
           {
             title: "6. Tus derechos",
-            body: "Puedes ejercer tus derechos de acceso, rectificación, supresión, portabilidad, limitación y oposición enviando un correo a kelatosclaude2@gmail.com. Tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es).",
+            body: "Puedes ejercer tus derechos de acceso, rectificación, supresión, portabilidad, limitación y oposición, y retirar tu consentimiento en cualquier momento, enviando un correo a soporte@automatizacionesn8n.com, o darte de baja de nuestras comunicaciones con el enlace incluido en cada correo. Tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es).",
           },
           {
             title: "7. Cookies",

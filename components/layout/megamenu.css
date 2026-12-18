@@ -1,0 +1,26 @@
+.mm-nav{flex:1;display:flex;align-items:center;justify-content:flex-start;gap:2px;margin-left:1.4rem;font-family:var(--font-poppins),system-ui,sans-serif}
+.mm-btn,.mm-enlace{display:inline-flex;align-items:center;gap:4px;padding:.45rem .85rem;font:500 .85rem var(--font-poppins),sans-serif;letter-spacing:-.01em;color:#475569;background:transparent;border:0;border-radius:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.mm-btn svg{transition:transform .2s}
+.mm-btn:hover,.mm-enlace:hover,.mm-btn.on{background:rgba(15,23,42,.06);color:#0f172a}
+.mm-btn.on svg{transform:rotate(180deg)}
+.mm-panel{position:absolute;top:100%;left:0;right:0;padding:0 2rem;background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 28px 50px -24px rgba(15,23,42,.28);animation:mm-in .18s ease both}
+@keyframes mm-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mm-in{max-width:1170px;margin:0 auto;padding:26px 0 22px}
+.mm-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px;margin:0 -10px}
+.mm-tit{margin:0 0 8px 0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.mm-item{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:10px;text-decoration:none;color:#0f172a;transition:background .15s}
+.mm-item:hover{background:#eff6ff}
+.mm-ic{flex:none;display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:9px;background:#eff6ff;color:#2563eb;transition:background .15s,color .15s}
+.mm-item:hover .mm-ic{background:#2563eb;color:#fff}
+.mm-item strong{display:block;font-size:.88rem;font-weight:600;letter-spacing:-.01em}
+.mm-item small{display:block;margin-top:1px;font-size:.76rem;line-height:1.4;color:#64748b}
+@media (prefers-reduced-motion:reduce){.mm-panel{animation:none}}
+
+.mm-chips{margin-top:14px;padding:14px 0 0;border-top:1px solid #eef0f4}
+.mm-chips div{display:flex;flex-wrap:wrap;gap:8px}
+.mm-chips span{padding:6px 12px;font-size:.8rem;font-weight:500;color:#334155;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px}
+.mm-item strong{font-weight:500}
+.mm-col .mm-tit{margin-left:10px}
+
+.mm-velo{position:absolute;top:100%;left:0;right:0;height:100vh;z-index:-1;background:rgba(15,23,42,.38);animation:mm-in .2s ease both}
+.mm-panel{z-index:1}

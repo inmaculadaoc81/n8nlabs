@@ -21,7 +21,7 @@ export default function FormularioContacto() {
         body: JSON.stringify({
           nombre: f.get("nombre"),
           email: f.get("email"),
-          mensaje: f.get("mensaje"),
+          mensaje: "[Quiere AGENDAR UNA CITA con DEMO para su negocio]\nNegocio: " + String(f.get("negocio") || "—") + "\nQuiere automatizar: " + String(f.get("mensaje") || ""),
           website: f.get("website"),
           privacidad: f.get("privacidad") === "on",
           novedades: f.get("novedades") === "on",
@@ -40,8 +40,8 @@ export default function FormularioContacto() {
   if (estado === "enviado") {
     return (
       <div className="fc fc-hecho" role="status">
-        <strong>¡Consulta enviada!</strong>
-        <span>Te respondemos por correo lo antes posible.</span>
+        <strong>¡Cita solicitada!</strong>
+        <span>Te respondemos por correo lo antes posible para dejarlo cerrado.</span>
       </div>
     );
   }
@@ -49,12 +49,14 @@ export default function FormularioContacto() {
   return (
     // La hora de la primera interacción sirve para descartar envíos automáticos.
     <form className="fc" onSubmit={enviar} onFocus={() => setTs((t) => t || Date.now())}>
-      <p className="fc-titulo">¿Tienes una pregunta? Escríbenos</p>
+      <p className="fc-titulo">Agenda una cita y te enseñamos una demo para tu negocio</p>
+      <p className="fc-sub">En 30 minutos vemos tu caso y te mostramos la automatización con los datos de tu negocio. Sin compromiso.</p>
       <div className="fc-fila">
         <input name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autoComplete="name" maxLength={160} required />
         <input name="email" type="email" placeholder="Tu correo" aria-label="Tu correo" autoComplete="email" maxLength={180} required />
       </div>
-      <textarea name="mensaje" placeholder="Tu pregunta o consulta" aria-label="Tu pregunta o consulta" rows={2} maxLength={4000} required />
+      <input name="negocio" placeholder="Tu tipo de negocio (clínica, tienda, taller…)" aria-label="Tu tipo de negocio" maxLength={120} required style={{ marginBottom: ".6rem" }} />
+      <textarea name="mensaje" placeholder="¿Qué te gustaría automatizar? (opcional: día y hora que prefieres)" aria-label="Mensaje" rows={2} maxLength={4000} required />
       <input className="fc-trampa" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="fc-abajo">
         <div className="fc-casillas">
@@ -67,8 +69,9 @@ export default function FormularioContacto() {
             <span>Quiero recibir novedades por correo</span>
           </label>
         </div>
-        <button type="submit" disabled={estado === "enviando"}>{estado === "enviando" ? "Enviando…" : "Enviar consulta"}</button>
+        <button type="submit" disabled={estado === "enviando"}>{estado === "enviando" ? "Enviando…" : "Agendar cita y demo"}</button>
       </div>
+      <p className="fc-cal">¿Prefieres elegir tú el día y la hora? <a href="https://cal.com/n8n-automatizaciones/30min" target="_blank" rel="noopener noreferrer">Abre el calendario</a></p>
       {error && <p className="fc-error" role="alert">{error}</p>}
     </form>
   );

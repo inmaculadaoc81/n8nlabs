@@ -1,0 +1,39 @@
+/* Tema azul de N8n Labs solo dentro de /probar (los componentes shadcn leen estas variables). */
+.pb-pagina { --radius: 0.7rem; }
+.pb-tema { --primary: oklch(0.546 0.215 262.9); --primary-foreground: oklch(0.985 0 0); --ring: oklch(0.546 0.215 262.9); font-family: var(--font-poppins), system-ui, sans-serif; }
+.pb-sec { padding:3rem 0 5rem; background:radial-gradient(900px 420px at 15% 0%, rgba(59,130,246,.10), transparent 70%), radial-gradient(800px 400px at 95% 40%, rgba(37,99,235,.07), transparent 70%), var(--suave); position:relative; }
+.pb-sec::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(37,99,235,.10) 1px, transparent 1px); background-size:22px 22px; mask-image:linear-gradient(to bottom, #000, transparent 70%); pointer-events:none; }
+.pb-sec > * { position:relative; }
+.pb-fondo-chat { background-color:#efe7dd; background-image:radial-gradient(rgba(0,0,0,.045) 1.2px, transparent 1.2px); background-size:18px 18px; }
+.pb-chips { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem; }
+.pb-chips span { display:inline-flex; align-items:center; gap:.45rem; padding:.45rem .95rem; border-radius:999px; background:#fff; border:1px solid var(--linea); font-size:.9rem; font-weight:600; box-shadow:0 2px 8px rgba(20,40,100,.06); }
+.pb-chips svg { color:var(--azul); }
+
+/* ── /demo: tarjetas, botones y cierre ── */
+.pb-h2{font-family:var(--font-poppins);font-size:1.5rem;font-weight:700;letter-spacing:-.025em;color:#0f172a;margin:0 0 18px;text-align:center}
+.pb-rejilla3{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.pb-rejilla2{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.pb-rejilla3,.pb-rejilla2{grid-template-columns:1fr}}
+.pb-tarjeta{padding:22px}
+.pb-tarjeta h3{font-family:var(--font-poppins);font-size:1rem;font-weight:700;color:#0f172a;margin:12px 0 6px}
+.pb-tarjeta p{font-size:.9rem;line-height:1.6;color:#475569;margin:0}
+.pb-icono{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:12px;background:#eff6ff;color:#2563eb}
+.pb-btn-azul,.pb-btn-claro,.pb-btn-blanco,.pb-btn-borde{display:inline-flex;align-items:center;gap:8px;padding:.8rem 1.5rem;border-radius:14px;font-family:var(--font-poppins);font-weight:600;font-size:.9rem;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.pb-btn-azul{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 6px 20px rgba(37,99,235,.35)}
+.pb-btn-claro{background:#fff;color:#0f172a;border:1px solid #e2e8f0}
+.pb-btn-azul:hover,.pb-btn-claro:hover,.pb-btn-blanco:hover,.pb-btn-borde:hover{transform:translateY(-1px)}
+.pb-cta-final{margin-top:48px;text-align:center;padding:36px 24px;border-radius:24px;background:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#3b82f6);color:#fff}
+.pb-cta-final h2{font-family:var(--font-poppins);font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#fff}
+.pb-cta-final p{color:rgba(255,255,255,.88);max-width:520px;margin:0 auto 18px;line-height:1.6}
+.pb-btn-blanco{background:#fff;color:#1d4ed8}
+.pb-btn-borde{border:1px solid rgba(255,255,255,.6);color:#fff}
+
+/* Páginas interiores: el contenido se alinea con el logo y el botón de la cabecera */
+.pb-pagina .rc-ancho{width:min(1170px,100% - 4rem);max-width:none;padding-left:0;padding-right:0}
+
+/* Banner corto con foto en la cabecera de cada página interior */
+.pb-pagina .rc-hero.rc-foto{border-bottom:0;background:linear-gradient(90deg,rgba(18,16,14,.82) 0%,rgba(18,16,14,.58) 55%,rgba(18,16,14,.34) 100%),var(--foto) center/cover no-repeat}
+.pb-pagina .rc-foto .rc-hero-solo{padding-top:3.2rem;padding-bottom:3.2rem}
+.pb-pagina .rc-foto h1{color:#fff;font-size:clamp(2rem,4.2vw,3.3rem);margin-bottom:.8rem;max-width:none}
+.pb-pagina .rc-foto p{color:rgba(255,255,255,.9);font-size:1.05rem;max-width:620px}
+.pb-pagina .rc-foto .pb-chips span{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}

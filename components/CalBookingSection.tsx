@@ -30,7 +30,7 @@ export default function CalBookingSection() {
           </div>
 
           <h2 style={{
-            fontWeight: 600,
+            fontWeight: 500,
             fontSize: "clamp(1.9rem, 3.2vw, 3rem)",
             letterSpacing: "-0.035em",
             lineHeight: 1.1,
@@ -66,7 +66,7 @@ export default function CalBookingSection() {
 
           <Cal
             calLink="n8n-automatizaciones/30min"
-            style={{ width: "100%", minHeight: 700, position:"relative", zIndex:2 }}
+            style={{ width: "100%", minHeight: 700, position:"relative", zIndex:2, overflow:"visible" }}
             config={{ layout: "month_view", theme: "light", background: "#ffffff" }}
           />
         </div>
