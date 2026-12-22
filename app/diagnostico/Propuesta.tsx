@@ -33,6 +33,13 @@ const GARANTIAS: [string, string][] = [
 
 export default function Propuesta({ nombre, correo, whatsapp, pais, automatizar }: { nombre: string; correo: string; whatsapp: string; pais: string; automatizar: string }) {
   const [activas, setActivas] = useState<string[]>(PREACTIVADAS[automatizar] ?? []);
+  // Orden fijo desde el principio: primero lo que corresponde a lo que pidió («Recomendado para ti») y luego el resto, empezando por su grupo.
+  // No se reordena al activar o desactivar para que la lista no «salte».
+  const [recomendadas] = useState<string[]>(PREACTIVADAS[automatizar] ?? []);
+  const gruposOrden = useMemo(() => {
+    const idGrupo = AUTOMATIZACIONES.find((a) => a.id === recomendadas[0])?.grupo;
+    return idGrupo ? [idGrupo, ...GRUPOS.filter((g) => g !== idGrupo)] : [...GRUPOS];
+  }, [recomendadas]);
   const moneda = simboloMoneda(pais);
   const elegidas = useMemo(() => AUTOMATIZACIONES.filter((a) => activas.includes(a.id)), [activas]);
   const total = elegidas.reduce((s, a) => s + a.precio, 0);
@@ -62,11 +69,14 @@ export default function Propuesta({ nombre, correo, whatsapp, pais, automatizar 
 
       <div className="pp-grid">
         <div>
-          {GRUPOS.map((g) => (
-            <section key={g} style={{ marginBottom: "1.5rem" }}>
-              <h2 style={{ fontFamily: font, fontSize: "0.72rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#94a3b8", fontWeight: 600, margin: "0 0 0.7rem" }}>{g}</h2>
+          {[{ titulo: "Recomendado para ti", lista: recomendadas.map((id) => AUTOMATIZACIONES.find((a) => a.id === id)!).filter(Boolean) },
+            ...gruposOrden.map((g) => ({ titulo: recomendadas.length ? `Más: ${g}` : g, lista: AUTOMATIZACIONES.filter((a) => a.grupo === g && !recomendadas.includes(a.id)) }))]
+            .filter((sec) => sec.lista.length > 0)
+            .map((sec) => (
+            <section key={sec.titulo} style={{ marginBottom: "1.5rem" }}>
+              <h2 style={{ fontFamily: font, fontSize: "0.72rem", letterSpacing: "0.1em", textTransform: "uppercase", color: sec.titulo === "Recomendado para ti" ? AZUL : "#94a3b8", fontWeight: 600, margin: "0 0 0.7rem" }}>{sec.titulo}</h2>
               <div style={{ display: "grid", gap: 8 }}>
-                {AUTOMATIZACIONES.filter((a) => a.grupo === g).map((a) => {
+                {sec.lista.map((a) => {
                   const on = activas.includes(a.id);
                   return (
                     <button key={a.id} type="button" role="switch" aria-checked={on} onClick={() => alternar(a.id)} className="pp-pill"
