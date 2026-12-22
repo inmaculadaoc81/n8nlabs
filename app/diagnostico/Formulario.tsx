@@ -5,13 +5,14 @@ import Link from "next/link";
 import { PREGUNTAS, type Campo, type Clasificacion } from "@/lib/diagnostico";
 import { detectarPais, paisDelNavegador, prefijoDe, simboloMoneda } from "@/lib/paises";
 import SelectorPais from "./SelectorPais";
+import Propuesta from "./Propuesta";
 
 const AZUL = "#2563eb";
 const TINTA = "#0f172a";
 const GRIS = "#64748b";
 const LINEA = "#e2e8f0";
 const font = "var(--font-poppins)";
-const TOTAL = PREGUNTAS.length + 2; // contacto + 7 preguntas + «qué has intentado»
+const TOTAL = PREGUNTAS.length + 1; // contacto + 5 preguntas
 
 type Estado = "formulario" | "enviando" | "resultado";
 type Otros = Partial<Record<"rubro" | "automatizar", string>>;
@@ -57,7 +58,7 @@ const CSS = `
 `;
 
 export default function Formulario() {
-  const [paso, setPaso] = useState(0); // 0 contacto · 1..7 preguntas · 8 opcional
+  const [paso, setPaso] = useState(0); // 0 contacto · 1..5 preguntas
   const [dir, setDir] = useState<"ade" | "atr">("ade");
   const [estado, setEstado] = useState<Estado>("formulario");
   const [nombre, setNombre] = useState("");
@@ -66,7 +67,6 @@ export default function Formulario() {
   const [telefono, setTelefono] = useState("");
   const [resp, setResp] = useState<Partial<Record<Campo, string>>>({});
   const [otros, setOtros] = useState<Otros>({});
-  const [intentado, setIntentado] = useState("");
   const [trampa, setTrampa] = useState("");
   const [error, setError] = useState("");
   const [clasif, setClasif] = useState<Clasificacion | null>(null);
@@ -125,7 +125,7 @@ export default function Formulario() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nombre: nombre.trim(), email: correo.trim(), whatsapp: whatsappCompleto, pais, ...resp,
-          rubro_otro: otros.rubro ?? "", automatizar_otro: otros.automatizar ?? "", intentado, origen: origen.current, web: trampa,
+          rubro_otro: otros.rubro ?? "", automatizar_otro: otros.automatizar ?? "", origen: origen.current, web: trampa,
         }),
       });
       const j = (await res.json()) as { ok: boolean; clasificacion?: Clasificacion; error?: string };
@@ -143,7 +143,7 @@ export default function Formulario() {
     setResp((r) => ({ ...r, [campo]: id }));
     setError("");
     if (temporizador.current) clearTimeout(temporizador.current);
-    if (id !== "otro") temporizador.current = setTimeout(() => ir(paso + 1, "ade"), 320);
+    if (id !== "otro" && paso < TOTAL - 1) temporizador.current = setTimeout(() => ir(paso + 1, "ade"), 320);
   }
 
   const caja: React.CSSProperties = { width: "100%", boxSizing: "border-box", border: `1.5px solid ${LINEA}`, borderRadius: 14, padding: "0.9rem 1rem", fontSize: "1rem", fontFamily: font, outline: "none", background: "#fff", color: TINTA };
@@ -158,7 +158,12 @@ export default function Formulario() {
           <div style={{ width: `${((paso + 1) / TOTAL) * 100}%`, height: "100%", background: AZUL, borderRadius: "0 3px 3px 0", transition: "width .5s cubic-bezier(.22,1,.36,1)" }} />
         </div>
       )}
-      <div ref={tope} style={{ maxWidth: 560, margin: "0 auto", scrollMarginTop: 130 }}>
+      {estado === "resultado" && clasif && clasif !== "no_encaja" && (
+        <div ref={tope} style={{ scrollMarginTop: 130 }}>
+          <Propuesta nombre={nombre} correo={correo} whatsapp={whatsappCompleto} pais={pais} automatizar={resp.automatizar ?? "otro"} />
+        </div>
+      )}
+      <div ref={estado === "resultado" && clasif && clasif !== "no_encaja" ? undefined : tope} style={{ maxWidth: 560, margin: "0 auto", scrollMarginTop: 130, display: estado === "resultado" && clasif && clasif !== "no_encaja" ? "none" : "block" }}>
         {estado !== "resultado" && (
           <form onSubmit={(e) => { e.preventDefault(); void siguiente(); }} noValidate>
             <input value={trampa} onChange={(e) => setTrampa(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} name="web" />
@@ -170,7 +175,7 @@ export default function Formulario() {
                 <>
                   <h1 style={titulo}>¿Encaja tu negocio?</h1>
                   <p style={{ color: GRIS, fontFamily: font, fontSize: "0.92rem", lineHeight: 1.7, margin: "0 0 1.8rem" }}>
-                    Son 8 preguntas, casi todas de elegir. Te decimos si podemos ayudarte y cuál es el mejor siguiente paso.
+                    Son 5 preguntas de elegir. Al terminar ves tu presupuesto al momento, con lo que necesitas, el plazo y la garantía.
                   </p>
                   <div style={{ display: "grid", gap: "1rem" }}>
                     <div>
@@ -217,14 +222,6 @@ export default function Formulario() {
                         placeholder={campoOtro === "rubro" ? "¿A qué se dedica tu negocio?" : "¿Qué quieres automatizar?"} aria-label={campoOtro === "rubro" ? "Tu sector" : "Lo que quieres automatizar"} />
                     </div>
                   )}
-                </>
-              )}
-
-              {paso === TOTAL - 1 && (
-                <>
-                  <h2 style={titulo}>¿Qué has intentado ya?</h2>
-                  <p style={{ color: GRIS, fontFamily: font, fontSize: "0.86rem", margin: "0 0 1.2rem" }}>Opcional. Nos ayuda a no proponerte lo que ya probaste.</p>
-                  <textarea className="nl-campo" style={{ ...caja, minHeight: 130, resize: "vertical" }} value={intentado} onChange={(e) => setIntentado(e.target.value)} maxLength={1000} placeholder="Por ejemplo: un chatbot que no funcionó, Zapier, hacerlo a mano…" />
                 </>
               )}
 

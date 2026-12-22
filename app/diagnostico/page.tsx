@@ -4,7 +4,7 @@ import Formulario from "./Formulario";
 // Solo se llega desde el mensaje privado del vídeo: no se indexa.
 export const metadata: Metadata = {
   title: "¿Encaja tu negocio? | N8n Labs",
-  description: "8 preguntas rápidas para saber si podemos automatizar tu negocio con n8n.",
+  description: "5 preguntas rápidas y tu presupuesto al momento para automatizar tu negocio con n8n.",
   robots: { index: false, follow: false },
 };
 

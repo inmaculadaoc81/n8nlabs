@@ -47,7 +47,7 @@ function paneles(showBlog: boolean): Panel[] {
           items: [
             { icono: FlaskConical, t: "Prueba una automatización", d: "Bot, facturas y llamadas en vivo", href: "/probar" },
             { icono: Rocket, t: "Demo para tu negocio", d: "Con tus datos, en 30 minutos", href: "/demo" },
-            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "8 preguntas y lo sabes", href: "/diagnostico" },
+            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y tu presupuesto", href: "/diagnostico" },
           ],
         },
       ],
@@ -68,7 +68,7 @@ function paneles(showBlog: boolean): Panel[] {
         {
           titulo: "Descubre",
           items: [
-            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "8 preguntas y te decimos qué automatizar", href: "/diagnostico" },
+            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y ves tu presupuesto al momento", href: "/diagnostico" },
             { icono: FlaskConical, t: "Demos en vivo", d: "Automatizaciones reales funcionando", href: "/probar" },
           ],
         },
