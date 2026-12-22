@@ -16,7 +16,7 @@ import { Slider } from "@/components/ui/slider";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { ACCIONES, FACTURA_EJEMPLO, NEGOCIOS, type Negocio } from "@/lib/demos";
+import { ACCIONES, NEGOCIOS, type Negocio } from "@/lib/demos";
 import { CITA_URL, WHATSAPP_URL } from "@/lib/recursos";
 
 type Tarjeta = { titulo: string; icono: LucideIcon; lineas: string[]; pie: string };
@@ -40,6 +40,8 @@ async function llamar(tipo: "chat" | "facturas", cuerpo: unknown) {
 }
 
 function Traza({ pasos, pendiente, vacio, nota }: { pasos: Paso[]; pendiente?: string; vacio: string; nota: string }) {
+  const caja = useRef<HTMLDivElement>(null);
+  useEffect(() => { const c = caja.current; if (c) c.scrollTo({ top: c.scrollHeight, behavior: "smooth" }); }, [pasos.length, pendiente]);
   return (
     <Card className="h-fit rounded-2xl shadow-lg shadow-blue-900/5">
       <CardHeader>
@@ -53,7 +55,8 @@ function Traza({ pasos, pendiente, vacio, nota }: { pasos: Paso[]; pendiente?: s
         {pasos.length === 0 && !pendiente && (
           <div className="rounded-xl border border-dashed bg-muted/30 p-5 text-center text-sm text-muted-foreground">{vacio}</div>
         )}
-        <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-border">
+        <div ref={caja} className="max-h-[22rem] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_bottom,transparent,black_2.5rem)]">
+        <ol className="relative space-y-3 pt-8 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-border">
           {pasos.map((p, i) => (
             <li key={i} className="relative flex items-start gap-3 animate-in fade-in slide-in-from-left-2">
               <span className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full ring-4 ring-card ${p.ok === false ? "bg-destructive text-white" : "bg-primary text-primary-foreground"}`}>
@@ -72,6 +75,7 @@ function Traza({ pasos, pendiente, vacio, nota }: { pasos: Paso[]; pendiente?: s
             </li>
           )}
         </ol>
+        </div>
         <p className="flex gap-2 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground"><Info className="mt-0.5 size-3.5 shrink-0 text-primary" />{nota}</p>
       </CardContent>
     </Card>
@@ -228,91 +232,6 @@ function Chat({ neg }: { neg: Negocio }) {
   );
 }
 
-type Datos = { proveedor: string | null; nif_proveedor: string | null; numero_factura: string | null; fecha: string | null; base_imponible: number | null; iva_porcentaje: number | null; iva_importe: number | null; total: number | null; moneda: string; concepto_resumen: string | null };
-const eur = (n: number | null, m: string) => (n == null ? "—" : n.toLocaleString("es-ES", { style: "currency", currency: m || "EUR" }));
-
-function Facturas() {
-  const [texto, setTexto] = useState("");
-  const [pdf, setPdf] = useState<{ nombre: string; b64: string } | null>(null);
-  const [cargando, setCargando] = useState(false);
-  const [err, setErr] = useState("");
-  const [res, setRes] = useState<{ datos: Datos; cuadra: boolean | null } | null>(null);
-  const [pasos, setPasos] = useState<Paso[]>([]);
-
-  function elegir(f: File | undefined) {
-    setErr(""); if (!f) return;
-    if (f.type !== "application/pdf") { setErr("Sube un PDF (o pega el texto de la factura)."); return; }
-    if (f.size > 3 * 1024 * 1024) { setErr("El PDF pesa más de 3 MB."); return; }
-    const r = new FileReader();
-    r.onload = () => { setPdf({ nombre: f.name, b64: String(r.result).split(",")[1] || "" }); setTexto(""); };
-    r.readAsDataURL(f);
-  }
-  async function extraer() {
-    setErr(""); setRes(null); setPasos([]);
-    if (!pdf && !texto.trim()) { setErr("Sube un PDF o pega el texto de una factura."); return; }
-    setCargando(true);
-    setPasos([{ icono: pdf ? FileText : Inbox, t: pdf ? "PDF recibido en el webhook de n8n" : "Texto recibido en el webhook de n8n" }]);
-    const { j, ms } = await llamar("facturas", pdf ? { pdf_b64: pdf.b64 } : { texto });
-    setCargando(false);
-    if (!j.ok) { setErr(j.error || "No se pudo leer la factura."); return; }
-    setRes({ datos: j.datos, cuadra: j.cuadra });
-    setPasos([
-      { icono: pdf ? FileText : Inbox, t: pdf ? "PDF recibido y texto extraído" : "Texto recibido" },
-      { icono: Brain, t: "La IA identifica proveedor, fecha e importes", ms },
-      j.cuadra === null ? { icono: AlertTriangle, t: "Faltan datos para validar el total", ok: false } : j.cuadra ? { icono: CheckCircle2, t: "Validación: base + IVA = total" } : { icono: AlertTriangle, t: "Los importes NO cuadran → se marcaría para revisión", ok: false },
-      { icono: FileText, t: "En tu empresa, aquí se añade la fila a tu hoja de cálculo o contabilidad" },
-    ]);
-  }
-  const d = res?.datos;
-  return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <Card className="rounded-2xl shadow-lg shadow-blue-900/5">
-        <CardHeader>
-          <CardTitle className="text-lg">Sube una factura y mira cómo la lee la IA</CardTitle>
-          <CardDescription>PDF con texto (no escaneado) o texto pegado. No se guarda nada.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <label className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-2 border-dashed bg-gradient-to-b from-blue-50/70 to-transparent p-7 text-center transition-all hover:border-primary hover:shadow-md ${pdf ? "border-primary bg-primary/5" : "border-blue-200"}`}>
-            <input type="file" accept="application/pdf" className="sr-only" onChange={(e) => elegir(e.target.files?.[0])} />
-            <span className="mb-1 grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">{pdf ? <FileText className="size-6" /> : <Upload className="size-6" />}</span>
-            <span className="text-sm font-medium">{pdf ? pdf.nombre : "Elegir un PDF"}</span>
-            <span className="text-xs text-muted-foreground">Máximo 3 MB</span>
-          </label>
-          <div className="flex items-center gap-3 text-xs text-muted-foreground"><Separator className="flex-1" />o pega el texto<Separator className="flex-1" /></div>
-          <Textarea value={texto} onChange={(e) => { setTexto(e.target.value); if (e.target.value) setPdf(null); }} placeholder="Pega aquí el texto de la factura" rows={7} maxLength={6000} className="rounded-xl font-mono text-xs" />
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={extraer} disabled={cargando} size="lg" className="h-11 rounded-xl px-6 shadow-md shadow-primary/30">{cargando ? <LoaderCircle className="animate-spin" /> : <Sparkles />}{cargando ? "Leyendo…" : "Extraer datos"}</Button>
-            <Button variant="outline" size="lg" className="h-11 rounded-xl" onClick={() => { setTexto(FACTURA_EJEMPLO); setPdf(null); setRes(null); setErr(""); }}><FileText /> Usar factura de ejemplo</Button>
-          </div>
-          {err && <Alert variant="destructive" className="rounded-xl"><AlertTriangle /><AlertTitle>No se pudo leer</AlertTitle><AlertDescription>{err}</AlertDescription></Alert>}
-          {d && (
-            <div className="overflow-hidden rounded-2xl border shadow-sm animate-in fade-in slide-in-from-bottom-2">
-              <div className="flex items-center justify-between bg-muted/60 px-4 py-2.5">
-                <span className="text-sm font-semibold">Datos extraídos</span>
-                {res?.cuadra === true && <Badge className="bg-emerald-600 text-white"><CheckCircle2 /> Los importes cuadran</Badge>}
-                {res?.cuadra === false && <Badge variant="destructive"><AlertTriangle /> No cuadran</Badge>}
-              </div>
-              <Table><TableBody>
-                {([["Proveedor", d.proveedor], ["NIF/CIF", d.nif_proveedor], ["Nº de factura", d.numero_factura], ["Fecha", d.fecha],
-                  ["Base imponible", eur(d.base_imponible, d.moneda)], [`IVA${d.iva_porcentaje != null ? ` (${d.iva_porcentaje} %)` : ""}`, eur(d.iva_importe, d.moneda)],
-                  ["Total", eur(d.total, d.moneda)], ["Concepto", d.concepto_resumen]] as [string, string | null][]).map(([k, v]) => (
-                  <TableRow key={k}><TableCell className="w-2/5 font-medium text-muted-foreground">{k}</TableCell><TableCell className={k === "Total" ? "font-bold" : ""}>{v ?? "—"}</TableCell></TableRow>
-                ))}
-              </TableBody></Table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-      <div className="space-y-4">
-      {d && <Cta titulo="Esa factura la leyó una IA en segundos" texto="Sin teclear nada y con los importes validados. Imagina lo mismo con todas las facturas, pedidos o albaranes de tu empresa." />}
-      <Traza pasos={pasos} pendiente={cargando ? "n8n está leyendo la factura… (15-20 s)" : undefined} vacio="Sube una factura o usa la de ejemplo y verás los pasos reales del flujo."
-        nota="Real: n8n extrae el texto del PDF, la IA local lo estructura y se comprueba que los importes cuadren." />
-      <Ahorro tarea="Facturas a registrar" unidad="factura" volumen={150} minutos={4} />
-      </div>
-    </div>
-  );
-}
-
 function Contacto({ icono: Icono, titulo, texto, boton, href, nota, insignia, puntos, externo }: { icono: LucideIcon; titulo: string; texto: string; boton: string; href: string; nota: string; insignia: string; puntos: string[]; externo?: boolean }) {
   return (
     <Card className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl shadow-xl shadow-blue-900/10">
@@ -342,9 +261,8 @@ export default function Demos() {
   return (
     <div className="pb-tema space-y-6">
       <Tabs value={modo} onValueChange={(v) => setModo(String(v))} className="gap-6">
-        <TabsList className="!h-auto w-full grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-md shadow-blue-900/5 ring-1 ring-foreground/10 max-sm:grid sm:w-fit">
+        <TabsList className="!h-auto w-full grid-cols-3 gap-1.5 rounded-2xl bg-white p-1.5 shadow-md shadow-blue-900/5 ring-1 ring-foreground/10 max-sm:grid sm:w-fit">
           <TabsTrigger value="bot" className="!h-11 flex-none gap-2 rounded-xl px-5 text-sm font-semibold data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:shadow-primary/30"><MessageCircle /> Bot con IA</TabsTrigger>
-          <TabsTrigger value="facturas" className="!h-11 flex-none gap-2 rounded-xl px-5 text-sm font-semibold data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:shadow-primary/30"><Receipt /> Facturas con IA</TabsTrigger>
           <TabsTrigger value="llamada" className="!h-11 flex-none gap-2 rounded-xl px-5 text-sm font-semibold data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:shadow-primary/30"><Phone /> Llamada con IA</TabsTrigger>
           <TabsTrigger value="ig" className="!h-11 flex-none gap-2 rounded-xl px-5 text-sm font-semibold data-active:bg-primary data-active:text-primary-foreground data-active:shadow-md data-active:shadow-primary/30"><Camera /> Instagram</TabsTrigger>
         </TabsList>
@@ -364,7 +282,6 @@ export default function Demos() {
           </div>
           <Chat neg={n} />
         </TabsContent>
-        <TabsContent value="facturas"><Facturas /></TabsContent>
         <TabsContent value="llamada">
           <Contacto icono={PhoneCall} insignia="Funciona 24 h" titulo="Habla con una IA de verdad"
             texto="Este número lo atiende un agente de voz con IA: contesta, entiende lo que le pides y puede agendarte una reunión o pasarte con una persona."

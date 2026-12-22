@@ -5,7 +5,7 @@ import { Brain, Server, ShieldCheck, Workflow } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Prueba una automatización en vivo | N8n Labs",
-  description: "Prueba automatizaciones reales con IA: un bot de atención al cliente, lectura de facturas, una llamada con IA y un bot de Instagram.",
+  description: "Prueba automatizaciones reales con IA: un bot de atención al cliente, una llamada con IA y un bot de Instagram.",
   alternates: { canonical: "/probar" },
 };
 
