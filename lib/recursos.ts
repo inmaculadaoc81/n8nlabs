@@ -13,6 +13,16 @@ export type Recurso = {
 
 export const RECURSOS: Recurso[] = [
   {
+    slug: "muse",
+    etiqueta: "MUSE",
+    titulo: "Conecta Muse a tu Instagram",
+    resumen: "Cómo enlazar Muse con tu cuenta de Instagram y tus mensajes, comprobar que lee bien tus datos y crear tus paneles con dos prompts listos.",
+    fecha: "2026-12-23",
+    temas: ["Instagram", "Muse"],
+    portada: "/recursos/muse-portada.png",
+    pdf: "/recursos/guia-muse-instagram-n8nlabs.pdf",
+  },
+  {
     slug: "mcp",
     etiqueta: "MCP",
     titulo: "Conecta tus herramientas a Claude con MCP",
