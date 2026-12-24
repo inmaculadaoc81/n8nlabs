@@ -920,9 +920,9 @@ export default function Home() {
             fontFamily: "var(--font-poppins)",
             animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both",
           }}>
-            Automatiza tu negocio con{" "}
+            Automatiza tu negocio<br />
             <em style={{ fontFamily: "Times New Roman, Georgia, serif", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>
-              n8n.
+              con Inteligencia Artificial.
             </em>
           </h1>
 
