@@ -30,7 +30,7 @@ export default function Sobre() {
           <div className="pp-card pp-card-borde" style={{ display: "grid", gap: 10 }}>
             <p style={{ display: "flex", gap: 10, alignItems: "center" }}><MapPin size={18} color="#2563eb" /> Calle Blasco de Garay 63, Local 2 · Chamberí · Madrid</p>
             <p style={{ display: "flex", gap: 10, alignItems: "center" }}><MessageCircle size={18} color="#2563eb" /> WhatsApp +34 696 66 05 98</p>
-            <p style={{ display: "flex", gap: 10, alignItems: "center" }}><Phone size={18} color="#2563eb" /> Llamadas +34 910 05 40 12</p>
+            <p style={{ display: "flex", gap: 10, alignItems: "center" }}><Phone size={18} color="#2563eb" /> Llamadas +34 623 201 011</p>
             <iframe title="Mapa" src="https://www.google.com/maps?q=Calle+Blasco+de+Garay+63+Madrid&output=embed" width="100%" height="280" style={{ border: 0, borderRadius: 12, marginTop: 6 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
         </div>
