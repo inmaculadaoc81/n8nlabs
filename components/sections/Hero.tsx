@@ -22,7 +22,7 @@ const contactInfo = [
   {
     Icon: Call,
     label: "Teléfono",
-    value: "+34 623 201 011",
+    value: "+34 910 05 40 12",
   },
   {
     Icon: Clock,

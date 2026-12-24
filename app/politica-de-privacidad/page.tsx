@@ -23,7 +23,7 @@ export default function PoliticaPrivacidad() {
         {([
           {
             title: "1. Responsable del tratamiento",
-            body: "El responsable del tratamiento es Affirma Technology Group S.L., con NIF B72990443 y domicilio en Calle Blasco de Garay 63, Local 2, 28015 Madrid, que opera bajo el nombre comercial N8n Labs («nosotros» o «la empresa») a través del sitio web automatizacionesn8n.com. Puedes contactarnos en soporte@automatizacionesn8n.com o en el +34 623 201 011.",
+            body: "El responsable del tratamiento es Affirma Technology Group S.L., con NIF B72990443 y domicilio en Calle Blasco de Garay 63, Local 2, 28015 Madrid, que opera bajo el nombre comercial N8n Labs («nosotros» o «la empresa») a través del sitio web automatizacionesn8n.com. Puedes contactarnos en soporte@automatizacionesn8n.com o en el +34 910 05 40 12.",
           },
           {
             title: "2. Datos que recopilamos",
