@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Bot, FileText, CalendarCheck, Handshake, MessageCircle, Phone, ChevronDown, ArrowRight,
-  Stethoscope, Building2, Wrench, Store, Trophy, Layers, BookOpen, Sparkles, ClipboardCheck, Star, MapPin, Newspaper, FlaskConical, Rocket, PackageCheck,
+  Bot, FileText, CalendarCheck, Handshake, ChevronDown,
+  Stethoscope, Building2, Wrench, Store, Trophy, BookOpen, ClipboardCheck, Newspaper, Phone, PackageCheck,
 } from "lucide-react";
 import "./megamenu.css";
 
@@ -14,9 +14,10 @@ type Panel = {
   id: string;
   label: string;
   columnas: { titulo: string; items: Item[] }[];
-  chips?: string[];
 };
 
+// Misma estructura que la propuesta: Nosotros y Servicios son menús anchos de varias
+// columnas; Recursos y Precios son desplegables cortos de una sola columna.
 function paneles(showBlog: boolean): Panel[] {
   return [
     {
@@ -26,24 +27,19 @@ function paneles(showBlog: boolean): Panel[] {
         {
           titulo: "N8n Labs",
           items: [
-            { icono: Building2, t: "Sobre nosotros", d: "Quiénes somos y dónde estamos", href: "/sobre-nosotros" },
-            { icono: Handshake, t: "Cómo trabajamos contigo, 1:1", d: "De la demo a la implementación", href: "/como-trabajamos" },
-            { icono: MapPin, t: "¿Dónde nos ubicamos?", d: "Calle Blasco de Garay 63, Madrid", href: "/#ubicacion" },
+            { icono: Building2, t: "Sobre nosotros", d: "Quiénes somos, con qué IA trabajamos y dónde estamos", href: "/sobre-nosotros" },
+          ],
+        },
+        {
+          titulo: "Cómo trabajamos",
+          items: [
+            { icono: Handshake, t: "¿Cómo trabajamos contigo?", d: "Uno a uno: primero lo pruebas, después decides", href: "/como-trabajamos" },
           ],
         },
         {
           titulo: "Resultados",
           items: [
-            { icono: Star, t: "Reseñas", d: "Lo que dicen nuestros clientes", href: "/resenas" },
-            { icono: Trophy, t: "Casos de éxito", d: "Qué hicimos en cada negocio", href: "/casos-de-exito" },
-            { icono: Layers, t: "Todos los servicios", d: "Qué podemos automatizar", href: "/servicios" },
-          ],
-        },
-        {
-          titulo: "Contacto",
-          items: [
-            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
-            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
+            { icono: Trophy, t: "Casos de éxito", d: "Lo que dicen las empresas que ya automatizaron", href: "/casos-de-exito" },
           ],
         },
       ],
@@ -71,41 +67,17 @@ function paneles(showBlog: boolean): Panel[] {
             { icono: Store, t: "Comercio y tiendas", d: "Pedidos, stock y atención", href: "/servicios" },
           ],
         },
-        {
-          titulo: "Empieza ya",
-          items: [
-            { icono: FlaskConical, t: "Prueba una automatización", d: "Bot, facturas y llamadas en vivo", href: "/probar" },
-            { icono: Rocket, t: "Demo para tu negocio", d: "Con tus datos, en 30 minutos", href: "/demo" },
-            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y tu presupuesto", href: "/diagnostico" },
-          ],
-        },
       ],
-      chips: ["WhatsApp", "Instagram", "Google Sheets", "Gmail", "HubSpot", "Notion", "Telegram", "Calendly", "Stripe", "Slack"],
     },
     {
       id: "recursos",
       label: "Recursos",
       columnas: [
         {
-          titulo: "Aprende",
+          titulo: "Recursos",
           items: [
-            { icono: BookOpen, t: "Recursos gratis", d: "Guías y plantillas descargables", href: "/recursos" },
-            { icono: Sparkles, t: "Guía MCP", d: "Conecta la IA con tus herramientas", href: "/recursos" },
+            { icono: BookOpen, t: "Guías", d: "Lo que enseñamos en los reels, paso a paso", href: "/recursos" },
             ...(showBlog ? [{ icono: Newspaper, t: "Blog", d: "Novedades y casos de automatización", href: "/blog" }] : []),
-          ],
-        },
-        {
-          titulo: "Descubre",
-          items: [
-            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y ves tu presupuesto al momento", href: "/diagnostico" },
-            { icono: FlaskConical, t: "Demos en vivo", d: "Automatizaciones reales funcionando", href: "/probar" },
-          ],
-        },
-        {
-          titulo: "Contacto",
-          items: [
-            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
-            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
           ],
         },
       ],
@@ -115,22 +87,10 @@ function paneles(showBlog: boolean): Panel[] {
       label: "Precios",
       columnas: [
         {
-          titulo: "Planes",
+          titulo: "Precios",
           items: [
-            { icono: PackageCheck, t: "Paquetes", d: "Lo que incluye cada plan de automatización", href: "/paquetes" },
-          ],
-        },
-        {
-          titulo: "¿Cuál me conviene?",
-          items: [
+            { icono: PackageCheck, t: "Paquetes", d: "Lo que cuesta cada automatización", href: "/paquetes" },
             { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y ves tu presupuesto al momento", href: "/diagnostico" },
-          ],
-        },
-        {
-          titulo: "Contacto",
-          items: [
-            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
-            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
           ],
         },
       ],
@@ -138,7 +98,7 @@ function paneles(showBlog: boolean): Panel[] {
   ];
 }
 
-export default function MegaMenu({ showBlog }: { showBlog: boolean }) {
+export default function MegaMenu({ showBlog, onOpenChange }: { showBlog: boolean; onOpenChange?: (open: boolean) => void }) {
   const [abierto, setAbierto] = useState<string | null>(null);
   const ruta = usePathname();
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -150,10 +110,12 @@ export default function MegaMenu({ showBlog }: { showBlog: boolean }) {
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
   }, []);
+  useEffect(() => { onOpenChange?.(abierto !== null); }, [abierto, onOpenChange]);
 
   const abrir = (id: string) => { if (temporizador.current) clearTimeout(temporizador.current); setAbierto(id); };
   const cerrarPronto = () => { temporizador.current = setTimeout(() => setAbierto(null), 140); };
   const panel = lista.find((p) => p.id === abierto);
+  const ancho = panel ? panel.columnas.length : 0;
 
   return (
     <>
@@ -173,9 +135,9 @@ export default function MegaMenu({ showBlog }: { showBlog: boolean }) {
       ))}
 
       {panel && (
-        <div className="mm-panel" role="region" aria-label={panel.label} onMouseEnter={() => abrir(panel.id)}>
-          <div className="mm-in" style={{ maxWidth: ruta?.startsWith("/recursos") ? 1280 : 1170 }}>
-            <div className="mm-cols">
+        <div className={`mm-panel${ancho <= 1 ? " mm-chico" : ""}`} role="region" aria-label={panel.label} onMouseEnter={() => abrir(panel.id)}>
+          <div className="mm-in" style={{ maxWidth: ancho <= 1 ? 340 : Math.min(1170, ancho * 340) }}>
+            <div className="mm-cols" style={{ gridTemplateColumns: `repeat(${ancho}, minmax(0,1fr))` }}>
               {panel.columnas.map((c) => (
                 <div key={c.titulo} className="mm-col">
                   <p className="mm-tit">{c.titulo}</p>
@@ -188,12 +150,6 @@ export default function MegaMenu({ showBlog }: { showBlog: boolean }) {
                 </div>
               ))}
             </div>
-            {panel.chips && (
-              <div className="mm-chips">
-                <p className="mm-tit">Se conecta con</p>
-                <div>{panel.chips.map((c) => <span key={c}>{c}</span>)}</div>
-              </div>
-            )}
           </div>
         </div>
       )}

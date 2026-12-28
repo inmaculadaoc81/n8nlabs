@@ -1111,10 +1111,10 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer style={{ position:"relative", overflow:"hidden", contentVisibility:"auto", containIntrinsicSize:"0 420px" }}>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to bottom, #f5f7fb 0, #0a0c14 220px, #0a0c14 100%)", zIndex:0 }} />
-        <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 65%)", zIndex:0 }} />
+        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to bottom, #f5f7fb 0, #0a0c14 90px, #0a0c14 100%)", zIndex:0 }} />
+        <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse 60% 40% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 65%)", zIndex:0 }} />
 
-        <ScrollReveal delay={0.05}><div style={{ maxWidth:1100, margin:"0 auto", padding:"4rem 2rem 2.5rem", position:"relative", zIndex:1 }}>
+        <ScrollReveal delay={0.05}><div style={{ maxWidth:1100, margin:"0 auto", padding:"3rem 2rem 2.5rem", position:"relative", zIndex:1 }}>
 
           {/* Proceso — 4 pasos */}
           <div className="footer-pasos" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"1.6rem", paddingBottom:"0.5rem" }}>

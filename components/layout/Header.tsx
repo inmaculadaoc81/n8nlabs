@@ -49,6 +49,8 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
   const enRecursos = usePathname()?.startsWith("/recursos");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const fondoActivo = scrolled || megaOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -102,11 +104,11 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
           zIndex: 100,
           height: 64,
           alignItems: "center",
-          background: scrolled ? "rgba(255,255,255,0.95)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(0,0,0,0.07)" : "1px solid transparent",
-          boxShadow: scrolled ? "0 1px 12px rgba(0,0,0,0.06)" : "none",
+          background: fondoActivo ? "rgba(255,255,255,0.95)" : "transparent",
+          backdropFilter: fondoActivo ? "blur(20px)" : "none",
+          WebkitBackdropFilter: fondoActivo ? "blur(20px)" : "none",
+          borderBottom: fondoActivo ? "1px solid rgba(0,0,0,0.07)" : "1px solid transparent",
+          boxShadow: fondoActivo ? "0 1px 12px rgba(0,0,0,0.06)" : "none",
           transition: "background 0.3s, box-shadow 0.3s, border-color 0.3s, backdrop-filter 0.3s",
           padding: "0 2rem",
         }}
@@ -122,7 +124,7 @@ export default function Header({ showBlog = false }: { showBlog?: boolean }) {
           <span style={{ fontSize: "0.9rem", fontWeight: 700, color: "#0f0f0f", letterSpacing: "-0.025em", fontFamily: "var(--font-poppins)" }}>n8nlabs</span>
         </Link>
 
-        <MegaMenu showBlog={showBlog} />
+        <MegaMenu showBlog={showBlog} onOpenChange={setMegaOpen} />
 
         {/* CTA */}
         <Link href="/probar" style={{ display: "inline-flex", alignItems: "center", padding: "0.48rem 1.05rem", marginRight: 8, fontSize: "0.85rem", fontWeight: 500, color: "#334155", background: "#fff", border: "1px solid #d5dae3", borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-poppins)", whiteSpace: "nowrap", flexShrink: 0 }}>
