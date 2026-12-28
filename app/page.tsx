@@ -920,9 +920,9 @@ export default function Home() {
             fontFamily: "var(--font-poppins)",
             animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both",
           }}>
-            Automatiza tu negocio<br />
+            Si se repite,<br />
             <em style={{ fontFamily: "Times New Roman, Georgia, serif", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>
-              con Inteligencia Artificial.
+              se automatiza.
             </em>
           </h1>
 
@@ -938,7 +938,7 @@ export default function Home() {
             fontFamily: "var(--font-poppins)",
             animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s both",
           }}>
-            Diseñamos e implementamos automatizaciones inteligentes con n8n para que tu empresa trabaje sola.
+            Diseñamos e implementamos automatizaciones para que tu empresa trabaje sola.
           </p>
 
           {/* CTAs */}
