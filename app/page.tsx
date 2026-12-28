@@ -1045,8 +1045,8 @@ export default function Home() {
             lineHeight: 1.1,
             color: "#0f0f0f",
             margin: 0,
-            fontSize: "clamp(1.75rem, 3.4vw, 3.2rem)",
-            maxWidth: "780px",
+            fontSize: "clamp(2.6rem, 6vw, 5.2rem)",
+            maxWidth: "900px",
             fontFamily: "var(--font-poppins)",
             animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both",
           }}>
@@ -1059,10 +1059,10 @@ export default function Home() {
           {/* Subtitle */}
           <p style={{
             marginTop: "1.6rem",
-            fontSize: "1rem",
-            color: "#888",
+            fontSize: "1.1rem",
+            color: "#111111",
             lineHeight: 1.7,
-            maxWidth: "460px",
+            maxWidth: "520px",
             fontWeight: 400,
             letterSpacing: "-0.01em",
             fontFamily: "var(--font-poppins)",
@@ -1110,9 +1110,7 @@ export default function Home() {
       <ScrollReveal delay={0.05}><ReservaSection /></ScrollReveal>
 
       {/* ── FOOTER ── */}
-      <footer style={{ position:"relative", overflow:"hidden", contentVisibility:"auto", containIntrinsicSize:"0 420px" }}>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to bottom, #f5f7fb 0, #0a0c14 90px, #0a0c14 100%)", zIndex:0 }} />
-        <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse 60% 40% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 65%)", zIndex:0 }} />
+      <footer style={{ position:"relative", overflow:"hidden", background:"#0a0c14", contentVisibility:"auto", containIntrinsicSize:"0 420px" }}>
 
         <ScrollReveal delay={0.05}><div style={{ maxWidth:1100, margin:"0 auto", padding:"3rem 2rem 2.5rem", position:"relative", zIndex:1 }}>
 

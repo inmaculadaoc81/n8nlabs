@@ -114,47 +114,43 @@ export default function MegaMenu({ showBlog, onOpenChange }: { showBlog: boolean
 
   const abrir = (id: string) => { if (temporizador.current) clearTimeout(temporizador.current); setAbierto(id); };
   const cerrarPronto = () => { temporizador.current = setTimeout(() => setAbierto(null), 140); };
-  const panel = lista.find((p) => p.id === abierto);
-  const ancho = panel ? panel.columnas.length : 0;
 
   return (
     <>
     <nav className="mm-nav" aria-label="Principal" onMouseLeave={cerrarPronto} onMouseEnter={() => temporizador.current && clearTimeout(temporizador.current)}>
       {lista.map((p) => (
-        <button
-          key={p.id}
-          type="button"
-          className={`mm-btn${abierto === p.id ? " on" : ""}`}
-          aria-expanded={abierto === p.id}
-          onMouseEnter={() => abrir(p.id)}
-          onFocus={() => abrir(p.id)}
-          onClick={() => abrir(p.id)}
-        >
-          {p.label} <ChevronDown size={14} />
-        </button>
-      ))}
+        <div key={p.id} className="mm-dd" onMouseEnter={() => abrir(p.id)}>
+          <button
+            type="button"
+            className={`mm-btn${abierto === p.id ? " on" : ""}`}
+            aria-expanded={abierto === p.id}
+            onFocus={() => abrir(p.id)}
+            onClick={() => abrir(p.id)}
+          >
+            {p.label} <ChevronDown size={14} />
+          </button>
 
-      {panel && (
-        <div className={`mm-panel${ancho <= 1 ? " mm-chico" : ""}`} role="region" aria-label={panel.label} onMouseEnter={() => abrir(panel.id)}>
-          <div className="mm-in" style={{ maxWidth: ancho <= 1 ? 340 : Math.min(1170, ancho * 340) }}>
-            <div className="mm-cols" style={{ gridTemplateColumns: `repeat(${ancho}, minmax(0,1fr))` }}>
-              {panel.columnas.map((c) => (
-                <div key={c.titulo} className="mm-col">
-                  <p className="mm-tit">{c.titulo}</p>
-                  {c.items.map(({ icono: I, t, d, href }) => (
-                    <Link key={t} href={href} className="mm-item" onClick={() => setAbierto(null)}>
-                      <span className="mm-ic"><I size={18} /></span>
-                      <span><strong>{t}</strong><small>{d}</small></span>
-                    </Link>
-                  ))}
-                </div>
-              ))}
+          {abierto === p.id && (
+            <div className="mm-panel" role="region" aria-label={p.label}>
+              <div className="mm-cols" style={{ gridTemplateColumns: `repeat(${p.columnas.length}, minmax(200px,260px))` }}>
+                {p.columnas.map((c) => (
+                  <div key={c.titulo} className="mm-col">
+                    <p className="mm-tit">{c.titulo}</p>
+                    {c.items.map(({ icono: I, t, d, href }) => (
+                      <Link key={t} href={href} className="mm-item" onClick={() => setAbierto(null)}>
+                        <span className="mm-ic"><I size={18} /></span>
+                        <span><strong>{t}</strong><small>{d}</small></span>
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
-      )}
+      ))}
     </nav>
-    {panel && <div className="mm-velo" onMouseEnter={() => setAbierto(null)} onClick={() => setAbierto(null)} aria-hidden="true" />}
+    {abierto && <div className="mm-velo" onMouseEnter={() => setAbierto(null)} onClick={() => setAbierto(null)} aria-hidden="true" />}
     </>
   );
 }
