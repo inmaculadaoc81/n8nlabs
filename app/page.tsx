@@ -3,9 +3,7 @@
 import { useState, useRef, useEffect, useCallback, ReactNode } from "react";
 import { getCalApi } from "@calcom/embed-react";
 import { Sparkles } from "lucide-react";
-import FormularioContacto from "@/components/FormularioContacto";
 import { RESENAS } from "@/lib/resenas";
-import CalBookingSection from "@/components/CalBookingSection";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 // @ts-ignore
@@ -29,14 +27,12 @@ function ScrollReveal({ children, delay = 0, className }: { children: ReactNode;
 }
 
 const FAQS = [
-  { q: "¿Cuánto tarda una automatización típica?",  a: "Un flujo sencillo (por ejemplo, formulario → CRM → aviso por WhatsApp) puede estar funcionando en 1 a 2 semanas. Los proyectos completos, con varias integraciones y pruebas, suelen ir de 3 a 6 semanas. Te damos un plazo cerrado antes de empezar." },
-  { q: "¿Cuánto cuesta?",                           a: "Depende del alcance: número de flujos, herramientas conectadas y volumen. En la llamada inicial (30 min, gratuita) revisamos tu caso y te enviamos un presupuesto cerrado, sin sorpresas ni permanencia obligatoria." },
-  { q: "¿Trabajan solo con n8n?",                   a: "n8n es nuestra herramienta principal, junto a integraciones por API, IA (asistentes, voz, WhatsApp) y bases de datos. Si algo no encaja en n8n, lo resolvemos con código a medida." },
-  { q: "¿Necesito infraestructura propia?",         a: "No. Podemos montarlo en n8n cloud, en un servidor dedicado para ti o en tu propia infraestructura. Te recomendamos la opción según seguridad, volumen y criticidad." },
-  { q: "¿Qué herramientas integran?",               a: "CRM (HubSpot, EspoCRM, Salesforce), WhatsApp, email, formularios, Slack, Notion, Airtable, Google Sheets, ERPs, facturación y cualquier sistema con API. Si no tiene API, buscamos otra vía." },
-  { q: "¿Incluye soporte y mantenimiento?",         a: "Sí. Monitorizamos los flujos, te avisamos si algo falla y los vamos mejorando. Puedes contratar un plan mensual de soporte o pedir mejoras puntuales." },
-  { q: "¿Mis datos están seguros?",                 a: "Sí. Trabajamos con accesos mínimos, credenciales cifradas y copias de seguridad, y cumplimos el RGPD. Tus datos se quedan en tus herramientas y, si lo prefieres, en tu propio servidor." },
-  { q: "¿Y si ya tengo algo montado a medias?",     a: "Lo revisamos, aprovechamos lo que funciona y arreglamos lo que no. No hace falta empezar de cero ni cambiar las herramientas que ya usa tu equipo." },
+  { q: "¿Cuánto tarda una automatización?",   a: "Un flujo sencillo, de 1 a 2 semanas. Un proyecto completo, con varias integraciones y pruebas, de 3 a 6 semanas. Te damos un plazo cerrado antes de empezar." },
+  { q: "¿Cuánto cuesta?",                     a: "Depende del alcance. Tras la asesoría gratuita te damos un presupuesto cerrado, sin sorpresas y sin permanencia." },
+  { q: "¿Con qué herramientas trabajáis?",    a: "n8n como base, más IA, APIs y bases de datos. Si n8n no encaja en algún punto, programamos a medida." },
+  { q: "¿Se conecta con lo que ya uso?",      a: "Sí: HubSpot, Salesforce, WhatsApp, Gmail, Google Sheets, Notion, Airtable, tu ERP o tu facturación. Si usa API, lo conectamos." },
+  { q: "¿Qué pasa si algo falla?",            a: "Monitorizamos cada flujo y te avisamos de cualquier fallo. Hay planes de soporte mensuales opcionales para resolverlo y seguir mejorando." },
+  { q: "¿Mis datos están seguros?",           a: "Firmamos un acuerdo de confidencialidad, usamos accesos mínimos y credenciales cifradas, y cumplimos el RGPD." },
 ];
 
 function FaqSection() {
@@ -482,44 +478,47 @@ const GLOBE_DOTS = (() => {
   return out;
 })();
 
+const TIKTOK_URL = "https://www.tiktok.com/@n8nlabs";
+
 function ExploraSection() {
   const items = [
-    { t: "Atención al cliente con IA", href: "/probar" },
-    { t: "Citas y reservas",           href: "/demo" },
-    { t: "Facturas y documentos",      href: "/probar" },
-    { t: "Ventas y CRM",               href: "/demo" },
-    { t: "Llamadas con IA",            href: "/probar" },
-    { t: "Dashboards y reportes",      href: "/demo" },
+    { t: "CRM, agenda e integraciones empresariales",         href: "/servicios" },
+    { t: "Agentes de inteligencia artificial y Retell AI",    href: "/sobre-nosotros" },
+    { t: "Atención al cliente con IA",                        href: "/probar" },
+    { t: "Marketing",                                         href: "/recursos" },
+    { t: "Email y gestión de correos",                        href: "/demo" },
+    { t: "Telefonía, respaldo y automatización operativa",    href: "/como-trabajamos" },
+    { t: "Google Business Profile",                           href: "/resenas" },
+    { t: "Software a tu medida",                              href: "/casos-de-exito" },
   ];
   return (
     <section style={{ background:"#fff", padding:"6.5rem 1.5rem" }}>
       <div style={{ maxWidth:1080, margin:"0 auto" }}>
-        <p style={{ margin:"0 0 12px", fontSize:"0.74rem", fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase" as const, color:"#2563eb", fontFamily:"var(--font-poppins)" }}>Todo lo que hacemos</p>
         <h2 style={{ margin:"0 0 2.4rem", maxWidth:620, fontSize:"clamp(1.7rem,3.4vw,2.6rem)", fontWeight:500, letterSpacing:"-0.03em", lineHeight:1.15, color:"#0f0f0f" }}>
           Explora todo lo que podemos{" "}
-          <em style={{ fontFamily:"Times New Roman, Georgia, serif", fontStyle:"italic", fontWeight:400, color:"#2563eb" }}>hacer.</em>
+          <em style={{ fontFamily:"Times New Roman, Georgia, serif", fontStyle:"italic", fontWeight:400, color:"#2563eb" }}>hacer</em>
         </h2>
         <div className="explora-grid" style={{ display:"grid", gridTemplateColumns:"1.3fr 1fr", gap:"3rem", alignItems:"start" }}>
           <div style={{ display:"flex", flexDirection:"column" }}>
             {items.map((it, i) => (
               <a key={it.t} href={it.href}
-                style={{ display:"flex", alignItems:"center", gap:"1rem", padding:"1.15rem 0", borderTop: i === 0 ? "1px solid #e2e8f0" : "none", borderBottom:"1px solid #e2e8f0", textDecoration:"none", color:"#0f0f0f", fontFamily:"var(--font-poppins)", transition:"color 0.15s" }}
+                style={{ display:"flex", alignItems:"center", gap:"1rem", padding:"1.05rem 0", borderTop: i === 0 ? "1px solid #e2e8f0" : "none", borderBottom:"1px solid #e2e8f0", textDecoration:"none", color:"#0f0f0f", fontFamily:"var(--font-poppins)", transition:"color 0.15s" }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#2563eb"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#0f0f0f"; }}
               >
                 <span style={{ fontSize:"0.78rem", fontWeight:700, color:"#2563eb", width:28, flexShrink:0 }}>{String(i + 1).padStart(2, "0")}</span>
-                <span style={{ fontSize:"0.98rem", fontWeight:500, flex:1 }}>{it.t}</span>
+                <span style={{ fontSize:"0.95rem", fontWeight:500, flex:1 }}>{it.t}</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             ))}
           </div>
-          <a href="/probar" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
             <div aria-hidden style={{ position:"absolute", inset:0, background:"radial-gradient(circle at 30% 20%, rgba(37,99,235,0.35), transparent 60%)" }} />
             <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:62, height:62, borderRadius:"50%", background:"rgba(255,255,255,0.95)", display:"grid", placeItems:"center", color:"#1d4ed8" }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
             </div>
             <div style={{ position:"absolute", left:18, right:18, bottom:16, color:"#fff", fontFamily:"var(--font-poppins)" }}>
-              <div style={{ fontSize:"0.72rem", letterSpacing:"0.14em", textTransform:"uppercase" as const, opacity:0.75 }}>Pruébalo tú mismo</div>
+              <div style={{ fontSize:"0.72rem", letterSpacing:"0.14em", textTransform:"uppercase" as const, opacity:0.75 }}>Síguenos en TikTok</div>
               <div style={{ fontSize:"1.05rem", fontWeight:600, marginTop:2 }}>Así trabaja tu empresa sola</div>
             </div>
           </a>
@@ -531,22 +530,91 @@ function ExploraSection() {
 }
 
 function ConfianzaSection() {
+  const logos = [...RESENAS, ...RESENAS];
   return (
-    <section style={{ background:"#f5f7fb", padding:"3.2rem 1.5rem", borderTop:"1px solid #e9edf3", borderBottom:"1px solid #e9edf3" }}>
-      <div style={{ maxWidth:1080, margin:"0 auto" }}>
-        <p style={{ textAlign:"center", margin:"0 0 1.8rem", fontSize:"0.72rem", fontWeight:600, letterSpacing:"0.14em", textTransform:"uppercase" as const, color:"#64748b", fontFamily:"var(--font-poppins)" }}>
-          Estas empresas ya confiaron en nosotros
-        </p>
-        <div style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", alignItems:"center", gap:"1.8rem" }}>
-          {RESENAS.map(r => (
-            <img key={r.nombre} src={r.logo} alt={r.nombre} title={r.nombre}
-              style={{ height:36, width:"auto", maxWidth:120, objectFit:"contain", filter:"grayscale(1)", opacity:0.6, transition:"filter 0.2s, opacity 0.2s" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.filter = "none"; (e.currentTarget as HTMLElement).style.opacity = "1"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.filter = "grayscale(1)"; (e.currentTarget as HTMLElement).style.opacity = "0.6"; }}
+    <section style={{ background:"#f5f7fb", padding:"3.2rem 0", borderTop:"1px solid #e9edf3", borderBottom:"1px solid #e9edf3", overflow:"hidden" }}>
+      <p style={{ textAlign:"center", margin:"0 0 1.8rem", fontSize:"0.72rem", fontWeight:600, letterSpacing:"0.14em", textTransform:"uppercase" as const, color:"#64748b", fontFamily:"var(--font-poppins)" }}>
+        Estas empresas ya confiaron en nosotros
+      </p>
+      <div className="confianza-track-wrap" style={{ maskImage:"linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)", WebkitMaskImage:"linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)" }}>
+        <div className="confianza-track">
+          {logos.map((r, i) => (
+            <img key={r.nombre + i} src={r.logo} alt={r.nombre} title={r.nombre}
+              style={{ height:36, width:"auto", maxWidth:120, objectFit:"contain", filter:"grayscale(1)", opacity:0.65 }}
             />
           ))}
         </div>
       </div>
+      <style>{`
+        .confianza-track{display:flex;align-items:center;gap:2.6rem;width:max-content;animation:confianza-scroll 32s linear infinite}
+        .confianza-track-wrap:hover .confianza-track{animation-play-state:paused}
+        @keyframes confianza-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        @media (prefers-reduced-motion: reduce){.confianza-track{animation:none}}
+      `}</style>
+    </section>
+  );
+}
+
+function ReservaSection() {
+  const hoy = new Date();
+  const mesTxt = hoy.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+  const mes = mesTxt.charAt(0).toUpperCase() + mesTxt.slice(1);
+  const primerHueco = (new Date(hoy.getFullYear(), hoy.getMonth(), 1).getDay() + 6) % 7; // lunes = 0
+  const diasEnMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+  const celdas: (number | null)[] = [...Array(primerHueco).fill(null), ...Array.from({ length: diasEnMes }, (_, i) => i + 1)];
+  const diaSeleccionado = hoy.getDate();
+  const horas = ["10:00", "12:30", "16:00", "18:30"];
+  const horaSeleccionada = horas[1];
+  const calProps = { "data-cal-namespace": "30min", "data-cal-link": "n8n-automatizaciones/30min", "data-cal-config": '{"layout":"month_view"}' };
+
+  return (
+    <section id="agendar" style={{ padding: "5rem 1.5rem", background: "#f5f7fb" }}>
+      <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+        <div className="reserva-grid" style={{ background: "linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1e3a8a 100%)", borderRadius: 28, padding: "3rem", display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "3rem", alignItems: "center", position: "relative", overflow: "hidden" }}>
+          <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.2px)", backgroundSize: "22px 22px", pointerEvents: "none" }} />
+
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <h2 style={{ margin: "0 0 1rem", fontSize: "clamp(1.8rem,3.2vw,2.6rem)", fontWeight: 700, color: "#fff", letterSpacing: "-0.03em", lineHeight: 1.15 }}>
+              ¿Listo para automatizar<br />tu negocio con <span style={{ color: "#bfdbfe" }}>IA</span>?
+            </h2>
+            <p style={{ margin: "0 0 1.8rem", color: "rgba(255,255,255,0.85)", fontSize: "0.95rem", lineHeight: 1.7, maxWidth: 360, fontFamily: "var(--font-poppins)" }}>
+              30 minutos, gratis y sin compromiso. Elige día y hora.
+            </p>
+            <button {...calProps} type="button" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#fff", color: "#1d4ed8", fontWeight: 700, fontSize: "0.82rem", letterSpacing: "0.04em", padding: "0.9rem 1.8rem", borderRadius: 999, border: "none", cursor: "pointer", textTransform: "uppercase" as const, fontFamily: "var(--font-poppins)" }}>
+              Agenda una asesoría gratuita
+            </button>
+          </div>
+
+          <button {...calProps} type="button" style={{ position: "relative", zIndex: 1, background: "#fff", borderRadius: 20, padding: "1.4rem 1.5rem", boxShadow: "0 24px 60px rgba(0,0,0,0.25)", border: "none", cursor: "pointer", textAlign: "left", width: "100%", fontFamily: "var(--font-poppins)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "1rem" }}>
+              <span style={{ fontWeight: 700, fontSize: "1rem", color: "#0f0f0f" }}>{mes}</span>
+              <span style={{ fontSize: "0.72rem", color: "#94a3b8" }}>Asesoría · 30 min</span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 4, marginBottom: 6 }}>
+              {["L", "M", "X", "J", "V", "S", "D"].map(d => <div key={d} style={{ textAlign: "center", fontSize: "0.68rem", color: "#94a3b8", fontWeight: 600 }}>{d}</div>)}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 4, marginBottom: "1.1rem" }}>
+              {celdas.map((d, i) => (
+                <div key={i} style={{ aspectRatio: "1", display: "grid", placeItems: "center", fontSize: "0.78rem", borderRadius: 7, color: d === diaSeleccionado ? "#fff" : d ? "#334155" : "transparent", background: d === diaSeleccionado ? "#2563eb" : "transparent", fontWeight: d === diaSeleccionado ? 700 : 500 }}>
+                  {d ?? ""}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {horas.map(h => (
+                <span key={h} style={{ fontSize: "0.74rem", fontWeight: 600, padding: "0.45rem 0.7rem", borderRadius: 8, background: h === horaSeleccionada ? "#2563eb" : "#f1f5f9", color: h === horaSeleccionada ? "#fff" : "#475569" }}>{h}</span>
+              ))}
+            </div>
+          </button>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "space-between", maxWidth: 640, margin: "1.6rem auto 0", flexWrap: "wrap", gap: "0.6rem" }}>
+          {["Día 1", "Día 2", "Días 3 a 5", "Después"].map(l => (
+            <span key={l} style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "#94a3b8", fontFamily: "var(--font-poppins)" }}>{l}</span>
+          ))}
+        </div>
+      </div>
+      <style>{`@media (max-width:760px){.reserva-grid{grid-template-columns:1fr !important}}`}</style>
     </section>
   );
 }
@@ -1032,9 +1100,6 @@ export default function Home() {
               +34 910 05 40 12
             </a>
           </div>
-          {/* Formulario de contacto: preguntar sin tener que reservar reunión */}
-          <FormularioContacto />
-
           {/* Address button */}
           <div className="hero-address" style={{ marginTop:"1rem", display:"flex", justifyContent:"center", animation:"hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
             <a href="#ubicacion" onClick={e => { e.preventDefault(); document.getElementById("ubicacion")?.scrollIntoView({ behavior:"smooth" }); }}
@@ -1121,7 +1186,7 @@ export default function Home() {
 
       <ScrollReveal delay={0.05}><FaqSection /></ScrollReveal>
 
-      <div id="agendar"><ScrollReveal delay={0.05}><CalBookingSection /></ScrollReveal></div>
+      <ScrollReveal delay={0.05}><ReservaSection /></ScrollReveal>
 
       {/* ── FOOTER ── */}
       <footer style={{ position:"relative", overflow:"hidden", contentVisibility:"auto", containIntrinsicSize:"0 420px" }}>
