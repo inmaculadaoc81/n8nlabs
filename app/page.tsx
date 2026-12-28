@@ -28,8 +28,8 @@ function ScrollReveal({ children, delay = 0, className }: { children: ReactNode;
 
 const FAQS = [
   { q: "¿Cuánto tarda una automatización?",   a: "Un flujo sencillo, de 1 a 2 semanas. Un proyecto completo, con varias integraciones y pruebas, de 3 a 6 semanas. Te damos un plazo cerrado antes de empezar." },
-  { q: "¿Cuánto cuesta?",                     a: "Depende del alcance. Tras la asesoría gratuita te damos un presupuesto cerrado, sin sorpresas y sin permanencia." },
-  { q: "¿Con qué herramientas trabajáis?",    a: "n8n como base, más IA, APIs y bases de datos. Si n8n no encaja en algún punto, programamos a medida." },
+  { q: "¿Cuánto cuesta?",                     a: "Depende del alcance. Tras la reunión te enviamos un presupuesto cerrado, sin sorpresas y sin permanencia." },
+  { q: "¿Con qué herramientas trabajáis?",    a: "Trabajamos con varias herramientas: n8n, IA, APIs y bases de datos, combinadas según lo que necesite tu negocio. Si algo no encaja, programamos a medida." },
   { q: "¿Se conecta con lo que ya uso?",      a: "Sí: HubSpot, Salesforce, WhatsApp, Gmail, Google Sheets, Notion, Airtable, tu ERP o tu facturación. Si usa API, lo conectamos." },
   { q: "¿Qué pasa si algo falla?",            a: "Monitorizamos cada flujo y te avisamos de cualquier fallo. Hay planes de soporte mensuales opcionales para resolverlo y seguir mejorando." },
   { q: "¿Mis datos están seguros?",           a: "Firmamos un acuerdo de confidencialidad, usamos accesos mínimos y credenciales cifradas, y cumplimos el RGPD." },
