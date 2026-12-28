@@ -13,6 +13,16 @@ export type Recurso = {
 
 export const RECURSOS: Recurso[] = [
   {
+    slug: "jugada",
+    etiqueta: "JUGADA",
+    titulo: "Los 12 anuncios que venden más que el que tienes ahora",
+    resumen: "Los doce ángulos de anuncio que casi nadie prueba: cuándo necesitas cada uno, qué hace por ti y cómo saber que te falta. Con una lista para marcar los que ya usas.",
+    fecha: "2026-12-28",
+    temas: ["Anuncios", "Publicidad"],
+    portada: "/recursos/jugada-portada.png",
+    pdf: "/recursos/guia-12-angulos-n8nlabs.pdf",
+  },
+  {
     slug: "muse",
     etiqueta: "MUSE",
     titulo: "Conecta Muse a tu Instagram",
