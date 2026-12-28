@@ -20,6 +20,35 @@ type Panel = {
 function paneles(showBlog: boolean): Panel[] {
   return [
     {
+      id: "nosotros",
+      label: "Nosotros",
+      columnas: [
+        {
+          titulo: "N8n Labs",
+          items: [
+            { icono: Building2, t: "Sobre nosotros", d: "Quiénes somos y dónde estamos", href: "/sobre-nosotros" },
+            { icono: Handshake, t: "Cómo trabajamos contigo, 1:1", d: "De la demo a la implementación", href: "/como-trabajamos" },
+            { icono: MapPin, t: "¿Dónde nos ubicamos?", d: "Calle Blasco de Garay 63, Madrid", href: "/#ubicacion" },
+          ],
+        },
+        {
+          titulo: "Resultados",
+          items: [
+            { icono: Star, t: "Reseñas", d: "Lo que dicen nuestros clientes", href: "/resenas" },
+            { icono: Trophy, t: "Casos de éxito", d: "Qué hicimos en cada negocio", href: "/casos-de-exito" },
+            { icono: Layers, t: "Todos los servicios", d: "Qué podemos automatizar", href: "/servicios" },
+          ],
+        },
+        {
+          titulo: "Contacto",
+          items: [
+            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
+            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
+          ],
+        },
+      ],
+    },
+    {
       id: "servicios",
       label: "Servicios",
       columnas: [
@@ -106,35 +135,6 @@ function paneles(showBlog: boolean): Panel[] {
         },
       ],
     },
-    {
-      id: "empresa",
-      label: "Empresa",
-      columnas: [
-        {
-          titulo: "N8n Labs",
-          items: [
-            { icono: Building2, t: "Sobre nosotros", d: "Quiénes somos y dónde estamos", href: "/sobre-nosotros" },
-            { icono: Handshake, t: "Cómo trabajamos contigo, 1:1", d: "De la demo a la implementación", href: "/como-trabajamos" },
-            { icono: MapPin, t: "¿Dónde nos ubicamos?", d: "Calle Blasco de Garay 63, Madrid", href: "/#ubicacion" },
-          ],
-        },
-        {
-          titulo: "Resultados",
-          items: [
-            { icono: Star, t: "Reseñas", d: "Lo que dicen nuestros clientes", href: "/resenas" },
-            { icono: Trophy, t: "Casos de éxito", d: "Qué hicimos en cada negocio", href: "/casos-de-exito" },
-            { icono: Layers, t: "Todos los servicios", d: "Qué podemos automatizar", href: "/servicios" },
-          ],
-        },
-        {
-          titulo: "Contacto",
-          items: [
-            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
-            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
-          ],
-        },
-      ],
-    },
   ];
 }
 
@@ -171,8 +171,6 @@ export default function MegaMenu({ showBlog }: { showBlog: boolean }) {
           {p.label} <ChevronDown size={14} />
         </button>
       ))}
-      <Link href="/resenas" className="mm-enlace" onMouseEnter={() => setAbierto(null)}>Reseñas</Link>
-      <Link href="https://cal.com/n8n-automatizaciones/30min" className="mm-enlace" onMouseEnter={() => setAbierto(null)}>Hablar con nosotros</Link>
 
       {panel && (
         <div className="mm-panel" role="region" aria-label={panel.label} onMouseEnter={() => abrir(panel.id)}>
