@@ -478,18 +478,16 @@ const GLOBE_DOTS = (() => {
   return out;
 })();
 
-const TIKTOK_URL = "https://www.tiktok.com/@n8nlabs";
-
 function ExploraSection() {
   const items = [
-    { t: "CRM, agenda e integraciones empresariales",         href: "/servicios" },
-    { t: "Agentes de inteligencia artificial y Retell AI",    href: "/sobre-nosotros" },
-    { t: "Atención al cliente con IA",                        href: "/probar" },
-    { t: "Marketing",                                         href: "/recursos" },
-    { t: "Email y gestión de correos",                        href: "/demo" },
-    { t: "Telefonía, respaldo y automatización operativa",    href: "/como-trabajamos" },
-    { t: "Google Business Profile",                           href: "/resenas" },
-    { t: "Software a tu medida",                              href: "/casos-de-exito" },
+    { t: "CRM, agenda e integraciones empresariales",         href: "/servicios/crm-agenda-integraciones" },
+    { t: "Agentes de inteligencia artificial y Retell AI",    href: "/servicios/agentes-ia-retell" },
+    { t: "Atención al cliente con IA",                        href: "/servicios/atencion-cliente-ia" },
+    { t: "Marketing",                                         href: "/servicios/marketing" },
+    { t: "Email y gestión de correos",                        href: "/servicios/email-gestion-correos" },
+    { t: "Telefonía, respaldo y automatización operativa",    href: "/servicios/telefonia-respaldo-automatizacion" },
+    { t: "Google Business Profile",                           href: "/servicios/google-business-profile" },
+    { t: "Software a tu medida",                              href: "/servicios/software-a-medida" },
   ];
   return (
     <section style={{ background:"#fff", padding:"6.5rem 1.5rem" }}>
@@ -512,13 +510,13 @@ function ExploraSection() {
               </a>
             ))}
           </div>
-          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
+          <a href="/demo" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
             <div aria-hidden style={{ position:"absolute", inset:0, background:"radial-gradient(circle at 30% 20%, rgba(37,99,235,0.35), transparent 60%)" }} />
             <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:62, height:62, borderRadius:"50%", background:"rgba(255,255,255,0.95)", display:"grid", placeItems:"center", color:"#1d4ed8" }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
             </div>
             <div style={{ position:"absolute", left:18, right:18, bottom:16, color:"#fff", fontFamily:"var(--font-poppins)" }}>
-              <div style={{ fontSize:"0.72rem", letterSpacing:"0.14em", textTransform:"uppercase" as const, opacity:0.75 }}>Síguenos en TikTok</div>
+              <div style={{ fontSize:"0.72rem", letterSpacing:"0.14em", textTransform:"uppercase" as const, opacity:0.75 }}>Pide tu demo gratuita</div>
               <div style={{ fontSize:"1.05rem", fontWeight:600, marginTop:2 }}>Así trabaja tu empresa sola</div>
             </div>
           </a>
