@@ -12,7 +12,7 @@ export const PREGUNTAS: { campo: Campo; titulo: string; ayuda?: string; opciones
       ["construccion", "Construcción y reformas"], ["otro", "Otro"],
     ],
   },
-  { campo: "facturacion", titulo: "¿Cuánto factura tu empresa al mes?", ayuda: "Un dato aproximado nos basta.", opciones: [["lt5k", "Menos de 5.000 $"], ["5k_20k", "5.000 – 20.000 $"], ["20k_50k", "20.000 – 50.000 $"], ["gt50k", "Más de 50.000 $"]] },
+  { campo: "facturacion", titulo: "¿Cuánto factura tu empresa al mes?", ayuda: "Un dato aproximado nos basta.", opciones: [["lt5k", "Menos de 5.000 €"], ["5k_20k", "5.000 – 20.000 €"], ["20k_50k", "20.000 – 50.000 €"], ["gt50k", "Más de 50.000 €"]] },
   { campo: "mensajes", titulo: "¿Cuántos mensajes o leads recibes por semana?", opciones: [["lt20", "Menos de 20"], ["20_100", "Entre 20 y 100"], ["gt100", "Más de 100"]] },
   { campo: "automatizar", titulo: "¿Qué quieres automatizar primero?", opciones: [["whatsapp", "WhatsApp"], ["ventas", "Ventas"], ["facturacion", "Facturación"], ["otro", "Otro"]] },
   { campo: "urgencia", titulo: "¿Para cuándo lo necesitas?", opciones: [["este_mes", "Este mes"], ["1_3_meses", "En 1–3 meses"], ["explorando", "Solo estoy explorando"]] },

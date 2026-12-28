@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bot, FileText, CalendarCheck, Handshake, MessageCircle, Phone, ChevronDown, ArrowRight,
-  Stethoscope, Building2, Wrench, Store, Trophy, Layers, BookOpen, Sparkles, ClipboardCheck, Star, MapPin, Newspaper, FlaskConical, Rocket,
+  Stethoscope, Building2, Wrench, Store, Trophy, Layers, BookOpen, Sparkles, ClipboardCheck, Star, MapPin, Newspaper, FlaskConical, Rocket, PackageCheck,
 } from "lucide-react";
 import "./megamenu.css";
 
@@ -70,6 +70,31 @@ function paneles(showBlog: boolean): Panel[] {
           items: [
             { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y ves tu presupuesto al momento", href: "/diagnostico" },
             { icono: FlaskConical, t: "Demos en vivo", d: "Automatizaciones reales funcionando", href: "/probar" },
+          ],
+        },
+        {
+          titulo: "Contacto",
+          items: [
+            { icono: CalendarCheck, t: "Agendar cita y demo", d: "30 minutos, sin compromiso", href: "/#agendar" },
+            { icono: MessageCircle, t: "WhatsApp", d: "+34 696 66 05 98", href: "https://wa.me/34696660598" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "precios",
+      label: "Precios",
+      columnas: [
+        {
+          titulo: "Planes",
+          items: [
+            { icono: PackageCheck, t: "Paquetes", d: "Lo que incluye cada plan de automatización", href: "/paquetes" },
+          ],
+        },
+        {
+          titulo: "¿Cuál me conviene?",
+          items: [
+            { icono: ClipboardCheck, t: "¿Encaja tu negocio?", d: "5 preguntas y ves tu presupuesto al momento", href: "/diagnostico" },
           ],
         },
         {

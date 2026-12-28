@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Server, ShieldCheck, Handshake, MapPin, Phone, MessageCircle } from "lucide-react";
+import { Server, ShieldCheck, Handshake, MapPin, Phone, MessageCircle, Workflow, Sparkles, MessageSquareText, Headphones } from "lucide-react";
 import { Hero, BandaFinal } from "@/components/sections/Interior";
 
 export const metadata: Metadata = {
@@ -14,6 +14,14 @@ const VALORES = [
   { i: ShieldCheck, t: "Tus datos son tuyos", d: "Firmamos confidencialidad antes de conectar nada y las cuentas siguen a tu nombre." },
 ];
 
+const IA_HERRAMIENTAS = [
+  { i: Workflow, t: "n8n", d: "La base de todas las automatizaciones" },
+  { i: Sparkles, t: "Claude", d: "Lectura de documentos, correos y respuestas" },
+  { i: MessageSquareText, t: "ChatGPT", d: "Conversaciones y redacción" },
+  { i: Headphones, t: "Retell AI", d: "Agentes de voz que atienden llamadas" },
+  { i: Server, t: "IA propia", d: "La de nuestras demos, en nuestros servidores" },
+];
+
 export default function Sobre() {
   return (
     <>
@@ -25,6 +33,12 @@ export default function Sobre() {
           <p className="pp-lead">Diseñamos e implementamos automatizaciones a medida: atención al cliente, citas, facturas, ventas y reportes, conectadas con las herramientas que ya usas.</p>
           <div className="pp-grid3" style={{ marginTop: 24 }}>
             {VALORES.map(({ i: I, t, d }) => (<article key={t} className="pp-card pp-card-crema"><span className="pp-ic"><I size={20} /></span><h3>{t}</h3><p>{d}</p></article>))}
+          </div>
+          <p className="pp-eyebrow" style={{ marginTop: 48 }}>Trabajamos con IA</p>
+          <h2 className="pp-h2">¿Con qué IA trabajamos?</h2>
+          <p className="pp-lead">Elegimos la que mejor encaja en cada caso.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14, marginTop: 24 }}>
+            {IA_HERRAMIENTAS.map(({ i: I, t, d }) => (<article key={t} className="pp-card pp-card-crema"><span className="pp-ic"><I size={20} /></span><h3>{t}</h3><p>{d}</p></article>))}
           </div>
           <p className="pp-eyebrow" style={{ marginTop: 48 }}>Dónde estamos</p>
           <div className="pp-card pp-card-borde" style={{ display: "grid", gap: 10 }}>

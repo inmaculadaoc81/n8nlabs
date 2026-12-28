@@ -37,6 +37,7 @@ const navLinksBase = [
   { label: "Casos de éxito",       href: "/casos-de-exito" },
   { label: "Cómo trabajamos",      href: "/como-trabajamos" },
   { label: "Sobre nosotros",       href: "/sobre-nosotros" },
+  { label: "Paquetes",             href: "/paquetes" },
   { label: "¿Dónde nos ubicamos?", href: "/#ubicacion" },
 ];
 
