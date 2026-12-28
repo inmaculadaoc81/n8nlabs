@@ -1114,29 +1114,10 @@ export default function Home() {
         <div style={{ position:"absolute", inset:0, background:"linear-gradient(to bottom, #f5f7fb 0, #0a0c14 220px, #0a0c14 100%)", zIndex:0 }} />
         <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 65%)", zIndex:0 }} />
 
-        <ScrollReveal delay={0.05}><div style={{ maxWidth:1100, margin:"0 auto", padding:"9rem 2rem 2.5rem", position:"relative", zIndex:1 }}>
-
-          {/* CTA hero */}
-          <div className="footer-cta-row" style={{ marginBottom:"4rem", display:"flex", alignItems:"center", justifyContent:"space-between", gap:"3rem", flexWrap:"wrap" }}>
-            <div style={{ flex:"1 1 520px" }}>
-              <h2 style={{ fontWeight:700, fontSize:"clamp(2.2rem,4.5vw,3.8rem)", color:"#fff", letterSpacing:"-0.04em", lineHeight:1.08, margin:"0 0 2rem", maxWidth:620 }}>
-                ¿Listo para automatizar<br/>
-                <em style={{ fontFamily:"Times New Roman, Georgia, serif", fontStyle:"italic", fontWeight:400, color:"rgba(196,210,255,0.9)" }}>tu negocio con IA?</em>
-              </h2>
-              <a
-                href="https://cal.com/n8n-automatizaciones/30min"
-                style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", background:"#fff", color:"#1e1b4b", fontWeight:700, fontSize:"0.88rem", padding:"0.75rem 1.6rem", borderRadius:999, textDecoration:"none", letterSpacing:"-0.01em", transition:"background 0.15s, color 0.15s" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background="rgba(255,255,255,0.88)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background="#fff"; }}
-              >
-                Agendar llamada
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </div>
+        <ScrollReveal delay={0.05}><div style={{ maxWidth:1100, margin:"0 auto", padding:"4rem 2rem 2.5rem", position:"relative", zIndex:1 }}>
 
           {/* Proceso — 4 pasos */}
-          <div className="footer-pasos" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"1.6rem", paddingTop:"2.2rem", paddingBottom:"0.5rem", borderTop:"1px solid rgba(255,255,255,0.12)" }}>
+          <div className="footer-pasos" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"1.6rem", paddingBottom:"0.5rem" }}>
             {[
               { t:"Asesoría gratuita", d:"30 minutos para ver qué te quita más tiempo." },
               { t:"Demo y presupuesto", d:"La automatización funcionando con tu caso y un precio cerrado." },
