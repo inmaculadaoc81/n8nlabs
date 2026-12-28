@@ -5,8 +5,6 @@ import { getCalApi } from "@calcom/embed-react";
 import { Sparkles } from "lucide-react";
 import FormularioContacto from "@/components/FormularioContacto";
 import { RESENAS } from "@/lib/resenas";
-import { ProblemasPropuesta, EjemploBot } from "@/components/sections/Propuesta";
-import { Bento } from "@/components/sections/Bento";
 import CalBookingSection from "@/components/CalBookingSection";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
@@ -484,7 +482,74 @@ const GLOBE_DOTS = (() => {
   return out;
 })();
 
+function ExploraSection() {
+  const items = [
+    { t: "Atención al cliente con IA", href: "/probar" },
+    { t: "Citas y reservas",           href: "/demo" },
+    { t: "Facturas y documentos",      href: "/probar" },
+    { t: "Ventas y CRM",               href: "/demo" },
+    { t: "Llamadas con IA",            href: "/probar" },
+    { t: "Dashboards y reportes",      href: "/demo" },
+  ];
+  return (
+    <section style={{ background:"#fff", padding:"6.5rem 1.5rem" }}>
+      <div style={{ maxWidth:1080, margin:"0 auto" }}>
+        <p style={{ margin:"0 0 12px", fontSize:"0.74rem", fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase" as const, color:"#2563eb", fontFamily:"var(--font-poppins)" }}>Todo lo que hacemos</p>
+        <h2 style={{ margin:"0 0 2.4rem", maxWidth:620, fontSize:"clamp(1.7rem,3.4vw,2.6rem)", fontWeight:500, letterSpacing:"-0.03em", lineHeight:1.15, color:"#0f0f0f" }}>
+          Explora todo lo que podemos{" "}
+          <em style={{ fontFamily:"Times New Roman, Georgia, serif", fontStyle:"italic", fontWeight:400, color:"#2563eb" }}>hacer.</em>
+        </h2>
+        <div className="explora-grid" style={{ display:"grid", gridTemplateColumns:"1.3fr 1fr", gap:"3rem", alignItems:"start" }}>
+          <div style={{ display:"flex", flexDirection:"column" }}>
+            {items.map((it, i) => (
+              <a key={it.t} href={it.href}
+                style={{ display:"flex", alignItems:"center", gap:"1rem", padding:"1.15rem 0", borderTop: i === 0 ? "1px solid #e2e8f0" : "none", borderBottom:"1px solid #e2e8f0", textDecoration:"none", color:"#0f0f0f", fontFamily:"var(--font-poppins)", transition:"color 0.15s" }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#2563eb"; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#0f0f0f"; }}
+              >
+                <span style={{ fontSize:"0.78rem", fontWeight:700, color:"#2563eb", width:28, flexShrink:0 }}>{String(i + 1).padStart(2, "0")}</span>
+                <span style={{ fontSize:"0.98rem", fontWeight:500, flex:1 }}>{it.t}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            ))}
+          </div>
+          <a href="/probar" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
+            <div aria-hidden style={{ position:"absolute", inset:0, background:"radial-gradient(circle at 30% 20%, rgba(37,99,235,0.35), transparent 60%)" }} />
+            <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:62, height:62, borderRadius:"50%", background:"rgba(255,255,255,0.95)", display:"grid", placeItems:"center", color:"#1d4ed8" }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </div>
+            <div style={{ position:"absolute", left:18, right:18, bottom:16, color:"#fff", fontFamily:"var(--font-poppins)" }}>
+              <div style={{ fontSize:"0.72rem", letterSpacing:"0.14em", textTransform:"uppercase" as const, opacity:0.75 }}>Pruébalo tú mismo</div>
+              <div style={{ fontSize:"1.05rem", fontWeight:600, marginTop:2 }}>Así trabaja tu empresa sola</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <style>{`@media (max-width:760px){.explora-grid{grid-template-columns:1fr !important}}`}</style>
+    </section>
+  );
+}
 
+function ConfianzaSection() {
+  return (
+    <section style={{ background:"#f5f7fb", padding:"3.2rem 1.5rem", borderTop:"1px solid #e9edf3", borderBottom:"1px solid #e9edf3" }}>
+      <div style={{ maxWidth:1080, margin:"0 auto" }}>
+        <p style={{ textAlign:"center", margin:"0 0 1.8rem", fontSize:"0.72rem", fontWeight:600, letterSpacing:"0.14em", textTransform:"uppercase" as const, color:"#64748b", fontFamily:"var(--font-poppins)" }}>
+          Estas empresas ya confiaron en nosotros
+        </p>
+        <div style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", alignItems:"center", gap:"1.8rem" }}>
+          {RESENAS.map(r => (
+            <img key={r.nombre} src={r.logo} alt={r.nombre} title={r.nombre}
+              style={{ height:36, width:"auto", maxWidth:120, objectFit:"contain", filter:"grayscale(1)", opacity:0.6, transition:"filter 0.2s, opacity 0.2s" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.filter = "none"; (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.filter = "grayscale(1)"; (e.currentTarget as HTMLElement).style.opacity = "0.6"; }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const gridRef = useRef<HTMLElement>(null);
@@ -1048,20 +1113,15 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 right-0 pointer-events-none" style={{ height: "240px", background: "linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(255,255,255,0.9) 70%, white 100%)", borderRadius: "50% 50% 0 0 / 36px 36px 0 0", zIndex: 20 }} />
       </section>
 
-      <ScrollReveal delay={0.05}><ProblemasPropuesta /></ScrollReveal>
+      <ScrollReveal delay={0.05}><ExploraSection /></ScrollReveal>
 
-      <ScrollReveal delay={0.05}><Bento /></ScrollReveal>
-
-      <ScrollReveal delay={0.05}><EjemploBot /></ScrollReveal>
-
-
+      <ConfianzaSection />
 
       <ScrollReveal delay={0.05}><ResenasSection /></ScrollReveal>
 
+      <ScrollReveal delay={0.05}><FaqSection /></ScrollReveal>
 
       <div id="agendar"><ScrollReveal delay={0.05}><CalBookingSection /></ScrollReveal></div>
-
-      <ScrollReveal delay={0.05}><FaqSection /></ScrollReveal>
 
       {/* ── FOOTER ── */}
       <footer style={{ position:"relative", overflow:"hidden", contentVisibility:"auto", containIntrinsicSize:"0 420px" }}>
@@ -1093,18 +1153,16 @@ export default function Home() {
               <div style={{ fontSize:"0.67rem", fontWeight:600, color:"rgba(196,210,255,0.5)", letterSpacing:"0.14em", textTransform:"uppercase" as const, fontFamily:"var(--font-poppins)" }}>Síguenos</div>
               <div style={{ display:"flex", gap:"0.65rem", flexWrap:"wrap" }}>
                 {([
-                  { label:"Instagram", href:"https://www.instagram.com/n8n.labs/",                         color:"#E1306C",
-                    icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> },
-                  { label:"X",         href:"https://x.com/N8nLabs",                                      color:"#ffffff",
-                    icon:<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
-                  { label:"TikTok",    href:"https://www.tiktok.com/@n8nlabs",                            color:"#69C9D0",
-                    icon:<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg> },
-                  { label:"YouTube",   href:"https://www.youtube.com/@n8nlabs_madrid",                    color:"#FF0000",
-                    icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg> },
-                  { label:"Facebook",  href:"https://www.facebook.com/profile.php?id=61560356115236",     color:"#1877F2",
+                  { label:"Facebook",  href:"https://www.facebook.com/profile.php?id=61595181420430&sk=reels_tab", color:"#1877F2",
                     icon:<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
-                  { label:"Snapchat",  href:"https://www.snapchat.com/@n8nlabs",                           color:"#FFFC00",
-                    icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.317 4.785-.031.559-.06 1.101-.07 1.608.069.035.132.07.193.07.415 0 .86-.36 1.293-.36.37 0 .937.246.937.805 0 .692-1.023.99-1.649 1.19-.232.07-.69.194-.764.407-.054.148.054.346.154.518.182.308.384.693.384 1.23 0 .618-.462 1.114-1.03 1.114-.108 0-.218-.016-.33-.047-.415-.113-.805-.378-1.28-.378-.52 0-.882.354-1.33.815-.648.668-1.455 1.497-2.785 1.497-.072 0-.145-.004-.218-.01-.072.006-.145.01-.218.01-1.33 0-2.137-.83-2.785-1.497-.447-.461-.81-.815-1.33-.815-.475 0-.865.265-1.28.378-.112.031-.222.047-.33.047-.568 0-1.03-.496-1.03-1.114 0-.537.202-.922.384-1.23.1-.172.208-.37.154-.518-.074-.213-.532-.337-.764-.407-.627-.2-1.649-.498-1.649-1.19 0-.559.567-.805.937-.805.434 0 .878.36 1.293.36.061 0 .124-.035.193-.07-.01-.507-.04-1.049-.07-1.608-.086-1.566-.212-3.592.317-4.785C7.86 1.07 11.216.793 12.206.793z"/></svg> },
+                  { label:"Instagram", href:"https://www.instagram.com/n8nlabs/reels/",                     color:"#E1306C",
+                    icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> },
+                  { label:"TikTok",    href:"https://www.tiktok.com/@n8nlabs",                             color:"#69C9D0",
+                    icon:<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg> },
+                  { label:"LinkedIn",  href:"https://www.linkedin.com/company/n8nlabs/home/",               color:"#0A66C2",
+                    icon:<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg> },
+                  { label:"YouTube",   href:"https://www.youtube.com/channel/UChkh-NWbhS4ngrOhCSspGMQ",     color:"#FF0000",
+                    icon:<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg> },
                 ] as const).map(({ label, href, color, icon }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" title={label}
                     style={{ width:38, height:38, borderRadius:10, border:"1px solid rgba(255,255,255,0.1)", background:"rgba(255,255,255,0.05)", display:"flex", alignItems:"center", justifyContent:"center", color, textDecoration:"none", transition:"background 0.15s, transform 0.15s" }}
@@ -1115,6 +1173,21 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Proceso — 4 pasos */}
+          <div className="footer-pasos" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"1.6rem", paddingTop:"2.2rem", paddingBottom:"0.5rem", borderTop:"1px solid rgba(255,255,255,0.12)" }}>
+            {[
+              { t:"Asesoría gratuita", d:"30 minutos para ver qué te quita más tiempo." },
+              { t:"Demo y presupuesto", d:"La automatización funcionando con tu caso y un precio cerrado." },
+              { t:"Integración", d:"Lo conectamos con tus herramientas y lo probamos contigo." },
+              { t:"Seguimiento", d:"Monitorizamos y ajustamos para que siga funcionando." },
+            ].map(({ t, d }) => (
+              <div key={t}>
+                <div style={{ fontSize:"0.92rem", fontWeight:600, color:"#fff", fontFamily:"var(--font-poppins)", marginBottom:"0.4rem" }}>{t}</div>
+                <p style={{ fontSize:"0.8rem", color:"rgba(255,255,255,0.5)", lineHeight:1.6, margin:0, fontFamily:"var(--font-poppins)" }}>{d}</p>
+              </div>
+            ))}
           </div>
 
           {/* Links row */}
@@ -1177,12 +1250,11 @@ export default function Home() {
               </div>
               <div style={{ display:"flex", gap:"0.5rem", marginTop:"1rem", flexWrap:"wrap" }}>
                 {[
-                  { label:"Instagram", href:"https://www.instagram.com/n8n.labs/", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> },
-                  { label:"X / Twitter", href:"https://x.com/N8nLabs", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
+                  { label:"Facebook", href:"https://www.facebook.com/profile.php?id=61595181420430&sk=reels_tab", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
+                  { label:"Instagram", href:"https://www.instagram.com/n8nlabs/reels/", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg> },
                   { label:"TikTok", href:"https://www.tiktok.com/@n8nlabs", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg> },
-                  { label:"YouTube", href:"https://www.youtube.com/@n8nlabs_madrid", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg> },
-                  { label:"Facebook", href:"https://www.facebook.com/profile.php?id=61560356115236", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
-                  { label:"Snapchat", href:"https://www.snapchat.com/@n8nlabs", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.317 4.785-.031.559-.06 1.101-.07 1.608.069.035.132.07.193.07.415 0 .86-.36 1.293-.36.37 0 .937.246.937.805 0 .692-1.023.99-1.649 1.19-.232.07-.69.194-.764.407-.054.148.054.346.154.518.182.308.384.693.384 1.23 0 .618-.462 1.114-1.03 1.114-.108 0-.218-.016-.33-.047-.415-.113-.805-.378-1.28-.378-.52 0-.882.354-1.33.815-.648.668-1.455 1.497-2.785 1.497-.072 0-.145-.004-.218-.01-.072.006-.145.01-.218.01-1.33 0-2.137-.83-2.785-1.497-.447-.461-.81-.815-1.33-.815-.475 0-.865.265-1.28.378-.112.031-.222.047-.33.047-.568 0-1.03-.496-1.03-1.114 0-.537.202-.922.384-1.23.1-.172.208-.37.154-.518-.074-.213-.532-.337-.764-.407-.627-.2-1.649-.498-1.649-1.19 0-.559.567-.805.937-.805.434 0 .878.36 1.293.36.061 0 .124-.035.193-.07-.01-.507-.04-1.049-.07-1.608-.086-1.566-.212-3.592.317-4.785C7.86 1.07 11.216.793 12.206.793z"/></svg> },
+                  { label:"LinkedIn", href:"https://www.linkedin.com/company/n8nlabs/home/", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg> },
+                  { label:"YouTube", href:"https://www.youtube.com/channel/UChkh-NWbhS4ngrOhCSspGMQ", icon:<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg> },
                 ].map(s => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
                     style={{ width:30, height:30, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.15)", display:"flex", alignItems:"center", justifyContent:"center", color:"rgba(255,255,255,0.45)", textDecoration:"none", transition:"border-color 0.15s, color 0.15s" }}
