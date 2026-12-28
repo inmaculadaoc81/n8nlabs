@@ -1075,28 +1075,44 @@ export default function Home() {
           </p>
 
           {/* CTAs */}
-          <div className="hero-ctas" style={{ display: "flex", gap: "0.65rem", marginTop: "1.6rem", flexWrap: "wrap", justifyContent: "center", animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
+          <div className="hero-ctas" style={{ display: "flex", gap: "0.7rem", marginTop: "1.8rem", flexWrap: "wrap", justifyContent: "center", animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.75s both" }}>
+            <button
+              type="button"
+              data-cal-namespace="30min"
+              data-cal-link="n8n-automatizaciones/30min"
+              data-cal-config='{"layout":"month_view"}'
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#0f172a", color: "#fff", fontWeight: 600, fontSize: "0.9rem", padding: "0.85rem 1.7rem", borderRadius: "999px", border: "none", cursor: "pointer", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", boxShadow: "0 4px 18px rgba(15,23,42,0.25)", transition: "transform 0.15s, box-shadow 0.15s" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}
+            >
+              Agenda una asesoría gratuita
+            </button>
+            <a
+              href="/demo"
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: "#0f0f0f", fontWeight: 600, fontSize: "0.9rem", padding: "0.85rem 1.7rem", borderRadius: "999px", border: "1px solid rgba(0,0,0,0.18)", textDecoration: "none", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", transition: "border-color 0.15s, background 0.15s" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.04)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,0,0,0.3)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,0,0,0.18)"; }}
+            >
+              Solicita una demo
+            </a>
+          </div>
+
+          {/* Teléfonos — texto plano, no botones */}
+          <div className="hero-phones" style={{ display: "flex", gap: "1.1rem", marginTop: "1.1rem", flexWrap: "wrap", justifyContent: "center", alignItems: "center", animation: "hero-rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.85s both" }}>
             <a
               href="https://wa.me/34696660598"
               target="_blank" rel="noopener noreferrer"
-              style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", background: "rgba(255,255,255,0.92)", color: "#0f0f0f", fontWeight: 600, fontSize: "0.88rem", padding: "0.82rem 1.5rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.6)", textDecoration: "none", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", boxShadow: "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", transition: "transform 0.15s, box-shadow 0.15s" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "#4b5563", fontWeight: 500, fontSize: "0.85rem", textDecoration: "none", fontFamily: "var(--font-poppins)" }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              <span style={{ position:"relative", display:"inline-flex", alignItems:"center", justifyContent:"center", width:8, height:8, marginRight:2 }}>
-                <span style={{ position:"absolute", width:14, height:14, borderRadius:"50%", background:"rgba(34,197,94,0.25)", animation:"ping 1.5s cubic-bezier(0,0,0.2,1) infinite" }} />
-                <span style={{ width:8, height:8, borderRadius:"50%", background:"#22c55e", display:"inline-block" }} />
-              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               +34 696 66 05 98
             </a>
+            <span style={{ color: "#d1d5db" }}>·</span>
             <a
               href="tel:+34910054012"
-              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.92)", color: "#0f0f0f", fontWeight: 600, fontSize: "0.88rem", padding: "0.82rem 1.5rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.6)", textDecoration: "none", letterSpacing: "-0.01em", fontFamily: "var(--font-poppins)", boxShadow: "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", transition: "transform 0.15s, box-shadow 0.15s", whiteSpace:"nowrap" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 18px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 2px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)"; }}
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", color: "#4b5563", fontWeight: 500, fontSize: "0.85rem", textDecoration: "none", fontFamily: "var(--font-poppins)" }}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
               +34 910 05 40 12
             </a>
           </div>
@@ -1127,52 +1143,6 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Floating activity cards */}
-          <div className="hero-cards" style={{ marginTop: "3.5rem", display: "flex", flexDirection: "column", alignItems: "center", gap: "0", animation: "hero-rise 1s cubic-bezier(0.22,1,0.36,1) 1s both" }}>
-
-            {/* Card 1 */}
-            <div className="hero-card-1" style={{ background: "rgba(255,255,255,0.92)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "14px", padding: "0.75rem 1rem", width: "320px", boxShadow: "0 8px 32px rgba(0,0,0,0.09), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 3, position: "relative", animation: "card-float-a 4s ease-in-out infinite", willChange: "transform" }}>
-              <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/n8n-icon.webp" alt="n8n" width={22} height={22} style={{ objectFit: "contain" }} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  Flujo ejecutado <span style={{ fontWeight: 400, color: "#6b7280" }}>· 847 leads procesados</span>
-                </div>
-                <div style={{ fontSize: "0.7rem", color: "#9ca3af", marginTop: "0.15rem", fontFamily: "var(--font-poppins)" }}>hace 30s · HubSpot → Notion</div>
-              </div>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 0 2px rgba(34,197,94,0.2)", flexShrink: 0 }} />
-            </div>
-
-            {/* Card 2 */}
-            <div className="hero-card-2" style={{ background: "rgba(255,255,255,0.88)", border: "1px solid rgba(0,0,0,0.065)", borderRadius: "14px", padding: "0.75rem 1rem", width: "300px", boxShadow: "0 6px 24px rgba(0,0,0,0.07), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 2, position: "relative", marginTop: "-8px", animation: "card-float-b 5s ease-in-out 0.6s infinite", willChange: "transform" }}>
-              <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/ChatGPT-Logo.svg.png" alt="ChatGPT" width={22} height={22} style={{ objectFit: "contain" }} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  GPT-4 <span style={{ fontWeight: 400, color: "#6b7280" }}>· Correo generado y enviado</span>
-                </div>
-                <div style={{ fontSize: "0.7rem", color: "#9ca3af", marginTop: "0.15rem", fontFamily: "var(--font-poppins)" }}>hace 2 min · cliente@empresa.com</div>
-              </div>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 0 2px rgba(34,197,94,0.2)", flexShrink: 0 }} />
-            </div>
-
-            {/* Card 3 */}
-            <div className="hero-card-3" style={{ background: "rgba(255,255,255,0.82)", border: "1px solid rgba(0,0,0,0.055)", borderRadius: "14px", padding: "0.75rem 1rem", width: "280px", boxShadow: "0 4px 16px rgba(0,0,0,0.05), 0 1px 0 rgba(255,255,255,0.9) inset", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", gap: "0.75rem", zIndex: 1, position: "relative", marginTop: "-8px", animation: "card-float-c 4.5s ease-in-out 1.2s infinite", willChange: "transform" }}>
-              <div style={{ width: 36, height: 36, borderRadius: "12px", background: "#fff", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
-                <img src="/icons/Google_Drive_icon_(2020).svg.png" alt="Google Drive" width={20} height={20} style={{ objectFit: "contain" }} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "#0f0f0f", fontFamily: "var(--font-poppins)", letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  Sync <span style={{ fontWeight: 400, color: "#6b7280" }}>· 4.201 filas actualizadas</span>
-                </div>
-                <div style={{ fontSize: "0.7rem", color: "#9ca3af", marginTop: "0.15rem", fontFamily: "var(--font-poppins)" }}>hace 5 min · Sheets → Airtable</div>
-              </div>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#f59e0b", boxShadow: "0 0 0 2px rgba(245,158,11,0.2)", flexShrink: 0 }} />
-            </div>
-
-          </div>
         </div>
         {/* Fade bottom → second section */}
         <div className="absolute bottom-0 left-0 right-0 pointer-events-none" style={{ height: "240px", background: "linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(255,255,255,0.9) 70%, white 100%)", borderRadius: "50% 50% 0 0 / 36px 36px 0 0", zIndex: 20 }} />
