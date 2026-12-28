@@ -1096,7 +1096,7 @@ export default function Home() {
 
         </div>
         {/* Fade bottom → second section */}
-        <div className="absolute bottom-0 left-0 right-0 pointer-events-none" style={{ height: "240px", background: "linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(255,255,255,0.9) 70%, white 100%)", borderRadius: "50% 50% 0 0 / 36px 36px 0 0", zIndex: 20 }} />
+        <div className="absolute bottom-0 left-0 right-0 pointer-events-none" style={{ height: "240px", background: "linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(255,255,255,0.9) 70%, white 100%)", borderRadius: "50% 50% 0 0 / 36px 36px 0 0", zIndex: 5 }} />
       </section>
 
       <ScrollReveal delay={0.05}><ExploraSection /></ScrollReveal>
