@@ -538,7 +538,7 @@ function ConfianzaSection() {
         <div className="confianza-track">
           {logos.map((r, i) => (
             <img key={r.nombre + i} src={r.logo} alt={r.nombre} title={r.nombre}
-              style={{ height:36, width:"auto", maxWidth:120, objectFit:"contain", filter:"grayscale(1)", opacity:0.65 }}
+              style={{ height:36, width:"auto", maxWidth:120, objectFit:"contain", borderRadius:8, filter:"grayscale(1)", opacity:0.65 }}
             />
           ))}
         </div>
