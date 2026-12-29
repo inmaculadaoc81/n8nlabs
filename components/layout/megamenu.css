@@ -19,3 +19,6 @@
 
 .mm-velo{position:absolute;top:100%;left:0;right:0;height:100vh;z-index:-1;background:rgba(15,23,42,.38);animation:mm-in .2s ease both}
 .mm-panel{z-index:1}
+
+.mm-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 16px;border-radius:999px;background:#2563eb;color:#fff;font-size:.86rem;font-weight:600;text-decoration:none;text-align:center;transition:filter .15s}
+.mm-cta:hover{filter:brightness(1.1)}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bot, FileText, CalendarCheck, Handshake, ChevronDown,
-  Stethoscope, Building2, Wrench, Store, Trophy, BookOpen, ClipboardCheck, Newspaper, Phone, PackageCheck,
+  Stethoscope, Building2, Wrench, Store, Trophy, BookOpen, ClipboardCheck, Newspaper, Phone, PackageCheck, ArrowRight,
 } from "lucide-react";
 import "./megamenu.css";
 
@@ -13,7 +13,7 @@ type Item = { icono: typeof Bot; t: string; d: string; href: string };
 type Panel = {
   id: string;
   label: string;
-  columnas: { titulo: string; items: Item[] }[];
+  columnas: { titulo: string; items: Item[]; boton?: { t: string; href: string } }[];
 };
 
 // Misma estructura que la propuesta: Nosotros y Servicios son menús anchos de varias
@@ -66,6 +66,7 @@ function paneles(showBlog: boolean): Panel[] {
             { icono: Wrench, t: "Talleres y servicios técnicos", d: "Presupuestos y seguimiento", href: "/probar" },
             { icono: Store, t: "Comercio y tiendas", d: "Pedidos, stock y atención", href: "/servicios" },
           ],
+          boton: { t: "¿Necesitas algo que no está en la lista?", href: "https://cal.com/n8n-automatizaciones/30min" },
         },
       ],
     },
@@ -142,6 +143,11 @@ export default function MegaMenu({ showBlog, onOpenChange }: { showBlog: boolean
                         <span><strong>{t}</strong><small>{d}</small></span>
                       </Link>
                     ))}
+                    {c.boton && (
+                      <a href={c.boton.href} target="_blank" rel="noopener noreferrer" className="mm-cta" onClick={() => setAbierto(null)}>
+                        {c.boton.t} <ArrowRight size={15} />
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
