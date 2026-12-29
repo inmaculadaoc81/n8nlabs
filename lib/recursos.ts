@@ -13,6 +13,16 @@ export type Recurso = {
 
 export const RECURSOS: Recurso[] = [
   {
+    slug: "claude",
+    etiqueta: "CLAUDE",
+    titulo: "15 skills que convierten a Claude en medio equipo",
+    resumen: "Quince skills gratuitas de repositorios oficiales: qué hace cada una, cómo pedírsela y un prompt para instalarlas todas de una sola vez en Claude Code.",
+    fecha: "2026-12-29",
+    temas: ["Claude", "Skills"],
+    portada: "/recursos/claude-portada.png",
+    pdf: "/recursos/guia-15-skills-claude-n8nlabs.pdf",
+  },
+  {
     slug: "jugada",
     etiqueta: "JUGADA",
     titulo: "Los 12 anuncios que venden más que el que tienes ahora",
