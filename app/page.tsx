@@ -509,7 +509,7 @@ function ExploraSection() {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             ))}
-            <a href="https://cal.com/n8n-automatizaciones/30min" target="_blank" rel="noopener noreferrer"
+            <a href="/diagnostico"
               style={{ alignSelf:"flex-start", marginTop:"1.6rem", display:"inline-flex", alignItems:"center", gap:8, padding:"0.85rem 1.5rem", borderRadius:999, background:"#2563eb", color:"#fff", fontFamily:"var(--font-poppins)", fontSize:"0.9rem", fontWeight:600, textDecoration:"none" }}>
               ¿Necesitas algo que no está en la lista?
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
