@@ -132,8 +132,8 @@ export default function MegaMenu({ showBlog, onOpenChange }: { showBlog: boolean
           </button>
 
           {abierto === p.id && (
-            <div className="mm-panel" role="region" aria-label={p.label}>
-              <div className="mm-cols" style={{ gridTemplateColumns: `repeat(${p.columnas.length}, minmax(200px,260px))` }}>
+            <div className={`mm-panel${p.id === "servicios" ? " mm-ancho" : ""}`} role="region" aria-label={p.label}>
+              <div className="mm-cols" style={{ gridTemplateColumns: `repeat(${p.columnas.length}, minmax(200px,${p.id === "servicios" ? 360 : 260}px))` }}>
                 {p.columnas.map((c) => (
                   <div key={c.titulo} className="mm-col">
                     <p className="mm-tit">{c.titulo}</p>
