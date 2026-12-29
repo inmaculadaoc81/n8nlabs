@@ -509,6 +509,11 @@ function ExploraSection() {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             ))}
+            <a href="https://cal.com/n8n-automatizaciones/30min" target="_blank" rel="noopener noreferrer"
+              style={{ alignSelf:"flex-start", marginTop:"1.6rem", display:"inline-flex", alignItems:"center", gap:8, padding:"0.85rem 1.5rem", borderRadius:999, background:"#2563eb", color:"#fff", fontFamily:"var(--font-poppins)", fontSize:"0.9rem", fontWeight:600, textDecoration:"none" }}>
+              ¿Necesitas algo que no está en la lista?
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
           <a href="/demo" style={{ display:"block", position:"relative", borderRadius:16, overflow:"hidden", background:"#0b1437", minHeight:260, textDecoration:"none", boxShadow:"0 10px 40px rgba(15,23,42,0.12)" }}>
             <div aria-hidden style={{ position:"absolute", inset:0, background:"radial-gradient(circle at 30% 20%, rgba(37,99,235,0.35), transparent 60%)" }} />
