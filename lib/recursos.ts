@@ -13,6 +13,16 @@ export type Recurso = {
 
 export const RECURSOS: Recurso[] = [
   {
+    slug: "prompt",
+    etiqueta: "PROMPT",
+    titulo: "Tu marca propia en 30 días, con la IA como consultora",
+    resumen: "El prompt que convierte a ChatGPT, Gemini o Claude en tu consultor de e-commerce: un plan fase a fase, con tareas, herramientas y plazos, para lanzar tu primera marca aunque empieces de cero.",
+    fecha: "2026-12-31",
+    temas: ["IA", "E-commerce"],
+    portada: "/recursos/prompt-portada.png",
+    pdf: "/recursos/guia-marca-propia-30-dias-n8nlabs.pdf",
+  },
+  {
     slug: "claude",
     etiqueta: "CLAUDE",
     titulo: "15 skills que convierten a Claude en medio equipo",
