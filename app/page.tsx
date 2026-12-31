@@ -1146,7 +1146,7 @@ export default function Home() {
                   <circle cx="12" cy="9" r="2.5" fill="#fff"/>
                 </svg>
               </div>
-              <span style={{ letterSpacing:"-0.01em", fontWeight:500 }}>Calle Blasco de Garay 63, Local 2 · Madrid</span>
+              <span style={{ letterSpacing:"-0.01em", fontWeight:500 }}>Calle Blasco de Garay 63, Chamberí · Madrid</span>
             </a>
           </div>
 
